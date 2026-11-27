@@ -11,7 +11,7 @@ contacto.php    Envía el formulario con mail() y responde JSON (PHP 7.4+)
 
 ## Publicar en cPanel
 1. Subir todo a `public_html/` (con su aprobación).
-2. Subir también `descargas/Cristian_La_Gambino_A_CV.pdf` y **no borrar** `public_html/descargas/infoport.apk`.
+2. Subir también `descargas/Cristian_La_Gambino_A_CV.pdf`.
 3. El formulario envía desde la cuenta existente `no-reply@clagambinoa.cl` hacia `contacto@clagambinoa.cl`.
 4. Requiere PHP 7.4 o superior.
 
