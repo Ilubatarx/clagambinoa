@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cristian La Gambino A. — Ingeniero de Ejecución en Informática</title>
+<meta name="description" content="Portafolio de Cristian La Gambino A. (Ilubatarx), Ingeniero de Ejecución en Informática con mención en Desarrollo de Sistemas. Creador de YupanaDev y Ruta Food. PHP, Python, MySQL, JavaScript y Flutter.">
+<link rel="canonical" href="https://clagambinoa.cl/">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://clagambinoa.cl/">
+<meta property="og:title" content="Cristian La Gambino A. — Del frío al código">
+<meta property="og:description" content="Siete años como técnico en refrigeración. Hoy, Ingeniero de Ejecución en Informática y creador de YupanaDev y Ruta Food.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0d'/%3E%3Cpath d='M4 22c6-8 18-8 24 0M7 16c5-5 13-5 18 0M10 10c3-2 9-2 12 0' fill='none' stroke='%23ff6b2e' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100;400;600&family=Geist+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  /* Tema antes de pintar, para evitar un parpadeo de color. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('tema'); } catch (e) {}
+    if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Cristian La Gambino Acevedo",
+  "alternateName": "Ilubatarx",
+  "jobTitle": "Ingeniero de Ejecución en Informática",
+  "url": "https://clagambinoa.cl/",
+  "email": "mailto:contacto@clagambinoa.cl",
+  "address": { "@type": "PostalAddress", "addressLocality": "San Antonio", "addressCountry": "CL" },
+  "knowsAbout": ["PHP", "Python", "Java", "MySQL", "PL/SQL", "JavaScript", "Node.js", "HTML", "CSS", "Flutter", "Firebase", "Ciberseguridad", "Análisis de datos"],
+  "sameAs": ["https://github.com/Ilubatarx", "https://linkedin.com/in/cristian-la-gambino-acevedo"]
+}
+</script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Fondo generativo: isotermas. Decorativo, por eso aria-hidden. -->
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- Marco fijo: marca, navegación, temas y lectura del cursor. -->
+<div class="frame">
+  <a class="brand" href="#inicio" data-view="inicio">
+    <strong>C. La Gambino A.</strong>
+    <span>Ilubatarx — Ingeniero de Ejecución en Informática</span>
+  </a>
+
+  <nav class="nav" aria-label="Principal">
+    <ul>
+      <li><a href="#proyectos" data-view="proyectos"><span class="n">01</span>Proyectos</a></li>
+      <li><a href="#sobre-mi" data-view="sobre-mi"><span class="n">02</span>Sobre mí</a></li>
+      <li><a href="#contacto" data-view="contacto"><span class="n">03</span>Contacto</a></li>
+      <li><a href="descargas/Cristian_La_Gambino_A_CV.pdf" download><span class="n">PDF</span>CV</a></li>
+    </ul>
+  </nav>
+
+  <div class="controls" role="group" aria-label="Apariencia">
+    <button type="button" data-set-theme="light">Light</button>
+    <button type="button" data-set-theme="dark">Dark</button>
+    <button type="button" data-set-theme="mono">Mono</button>
+    <button type="button" class="motion" aria-pressed="true">Movimiento</button>
+  </div>
+
+  <p class="readout" aria-hidden="true"><span>Lectura del cursor</span><span id="lectura">x 0.68 · y 0.42 · +16.9 °C</span></p>
+  <p class="copy">© 2026 clagambinoa.cl</p>
+</div>
+
+<main id="contenido" tabindex="-1">
+
+  <!-- INICIO -->
+  <section class="view view--inicio" id="inicio" aria-labelledby="t-inicio">
+    <p class="bio">Siete años como técnico<br>en refrigeración.<br>Hoy, Ingeniero de Ejecución en Informática<br>con mención en Desarrollo<br>de Sistemas y soporte TI.<br>Leo un sistema como leo<br>una cámara térmica.</p>
+    <h1 id="t-inicio" class="display" tabindex="-1">Del frío<br>al código.</h1>
+    <a class="cta" href="#proyectos" data-view="proyectos">Ver proyectos →</a>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="view" id="proyectos" aria-labelledby="t-proyectos" hidden>
+    <header class="view__head">
+      <h2 id="t-proyectos" class="title" tabindex="-1">Proyectos</h2>
+      <p class="kicker">Selección — 4 trabajos</p>
+    </header>
+
+    <article class="project project--main">
+      <div class="project__head">
+        <p class="meta">Proyecto principal / Estudio de desarrollo</p>
+        <h3 class="project__title">YupanaDev</h3>
+        <p class="stack">PHP · Python · MySQL · JavaScript · HTML · CSS</p>
+      </div>
+      <div class="project__body">
+        <p>Mi estudio de desarrollo para pymes: sitios web y sistemas hechos a la medida de cada negocio, sin precios de agencia. Desde aquí nacen Ruta Food y TecReport.</p>
+        <p class="links"><a href="https://yupanadev.clagambinoa.cl/" rel="noopener">Visitar sitio ↗</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project__head">
+        <p class="meta">Sistema web / Parte de YupanaDev</p>
+        <h3 class="project__title">Ruta Food</h3>
+        <p class="stack">PHP · MySQL · JavaScript · Mercado Pago</p>
+      </div>
+      <div class="project__body">
+        <p>Sistema para food trucks y locales de comida. El cliente pide y paga con QR desde su celular, la cocina ve los pedidos en pantalla y la caja sigue vendiendo aunque se caiga internet.</p>
+        <p class="links"><a href="https://food.clagambinoa.cl/" rel="noopener">Ver Ruta Food ↗</a></p>
+        <figure class="shot">
+          <img src="https://yupanadev.clagambinoa.cl/img/rf-cocina.webp" alt="Pantalla de cocina de Ruta Food con los pedidos en curso" width="1200" height="750" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project__head">
+        <p class="meta">App móvil + versión web / Cliente privado</p>
+        <h3 class="project__title">TecReport</h3>
+        <p class="stack">Flutter · Firebase — Web: PHP · Python · Node.js · MySQL · JavaScript · HTML · CSS</p>
+      </div>
+      <div class="project__body">
+        <p>App para inspeccionar contenedores refrigerados: 53 puntos de control, fotos y reporte final, aunque no haya señal. Aquí se juntan mis dos oficios.</p>
+        <p class="note">App privada de un cliente. Las capturas usan datos de ejemplo.</p>
+        <div class="shots">
+          <figure class="shot shot--phone"><img src="https://yupanadev.clagambinoa.cl/img/tecreport-005.webp" alt="TecReport: pantalla de puntos de control de la inspección" width="600" height="1200" loading="lazy" decoding="async"></figure>
+          <figure class="shot shot--phone"><img src="https://yupanadev.clagambinoa.cl/img/tecreport-007.webp" alt="TecReport: pantalla del reporte de inspección" width="600" height="1200" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project__head">
+        <p class="meta">App multiplataforma / Mi primera app</p>
+        <h3 class="project__title">InfoPort</h3>
+        <p class="stack">Flutter · Dart</p>
+      </div>
+      <div class="project__body">
+        <p>Mi primera aplicación en Flutter: gestión y visualización de información portuaria, pensada para ser simple de usar en cualquier plataforma.</p>
+        <p class="links"><a href="descargas/infoport.apk" download>Descargar APK ↓</a></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="view" id="sobre-mi" aria-labelledby="t-sobre" hidden>
+    <header class="view__head">
+      <h2 id="t-sobre" class="title" tabindex="-1">Sobre mí</h2>
+      <p class="kicker">Cristian Alejandro La Gambino Acevedo — San Antonio, Chile</p>
+    </header>
+
+    <div class="about">
+      <div class="about__text">
+        <p class="lead">Durante más de siete años trabajé con sistemas de refrigeración industrial y domiciliaria. Diagnosticar una falla, entender el sistema completo y dejarlo funcionando me enseñó a pensar como ingeniero antes de serlo.</p>
+        <p>A los 31 años cambié de oficio. Hoy soy Ingeniero de Ejecución en Informática con mención en Desarrollo de Sistemas, titulado con Distinción Máxima. Trabajo en soporte de campo TI y, como consultor independiente y a través de YupanaDev, desarrollo software a medida: bases de datos, integraciones y aplicaciones web y móviles.</p>
+
+        <h3 class="sub">Experiencia</h3>
+        <ol class="timeline">
+          <li><span class="when">2024 — hoy</span><span class="what">Consultor TI &amp; Desarrollo</span><span class="where">Independiente · YupanaDev</span></li>
+          <li><span class="when">2025 — hoy</span><span class="what">Soporte Técnico de Campo TI</span><span class="where">DCS</span></li>
+          <li><span class="when">2022 — 2023</span><span class="what">Supervisor de Mantenimiento Reefer</span><span class="where">Risingstar</span></li>
+          <li><span class="when">2015 — 2018</span><span class="what">Coordinador y Operador Logístico</span><span class="where">Sitrans</span></li>
+        </ol>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Desarrollo</dt><dd>Python · PHP · Java · JavaScript · Node.js · C# (básico)</dd></div>
+        <div><dt>Datos</dt><dd>SQL · MySQL · PL/SQL (Oracle) · Modelado relacional · ETL</dd></div>
+        <div><dt>Web y móvil</dt><dd>HTML · CSS · Flutter · Firebase · APIs REST / SOAP</dd></div>
+        <div><dt>Seguridad y redes</dt><dd>Linux · Protocolos de red · Gestión de vulnerabilidades · Hardening</dd></div>
+        <div><dt>Formación</dt><dd>Ingeniería de Ejecución en Informática, mención Desarrollo de Sistemas — AIEP, 2026, máxima distinción<br>Técnico en Programación y Análisis de Sistemas — AIEP</dd></div>
+        <div><dt>Certificaciones</dt><dd><a href="https://coursera.org/verify/professional-cert/RGIEMJN08C55" rel="noopener">Google — Certificado Profesional en Ciberseguridad (ago. 2026) ↗</a><br><a href="https://coursera.org/verify/professional-cert/YHZII6DNDK9P" rel="noopener">Google — Certificado Profesional en Análisis de Datos (sep. 2026) ↗</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="view" id="contacto" aria-labelledby="t-contacto" hidden>
+    <header class="view__head">
+      <h2 id="t-contacto" class="title" tabindex="-1">Hablemos.</h2>
+      <p class="kicker">Proyectos, trabajo o una idea por conversar</p>
+    </header>
+
+    <div class="contact">
+      <ul class="contact__links">
+        <li><a class="mail" href="mailto:contacto@clagambinoa.cl">contacto@clagambinoa.cl</a></li>
+        <li><a href="https://github.com/Ilubatarx" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://linkedin.com/in/cristian-la-gambino-acevedo" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="descargas/Cristian_La_Gambino_A_CV.pdf" download>Currículum (PDF) ↓</a></li>
+      </ul>
+
+      <form class="form" action="contacto.php" method="post" novalidate>
+        <div class="field">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="f-email">Correo</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150">
+        </div>
+        <div class="field">
+          <label for="f-mensaje">Mensaje</label>
+          <textarea id="f-mensaje" name="mensaje" rows="4" required maxlength="3000"></textarea>
+        </div>
+        <!-- Trampa para bots: las personas no ven este campo. -->
+        <div class="hp" aria-hidden="true"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="send">Enviar mensaje →</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+<noscript><style>.view[hidden]{display:block!important}main{position:static}</style></noscript>
+</body>
+</html>
