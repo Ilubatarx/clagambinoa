@@ -13,11 +13,11 @@
 declare(strict_types=1);
 
 const DESTINO   = 'contacto@clagambinoa.cl';
-const REMITENTE = 'no-responder@clagambinoa.cl'; // debe ser una cuenta del dominio
+const REMITENTE = 'no-reply@clagambinoa.cl'; // cuenta existente del dominio
 
 session_start();
 
-$quiereJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
+$quiereJson = strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
 
 function responder(bool $ok, string $mensaje, int $codigo, bool $json): void
 {
