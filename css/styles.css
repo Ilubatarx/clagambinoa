@@ -263,3 +263,4 @@ main::-webkit-scrollbar { display: none; }
 .timeline .what { font-size: 15px; }
 .timeline .where { font: 400 11px var(--mono); opacity: .6; }
 @media (max-width: 800px) { .timeline li { grid-template-columns: 1fr; } .timeline .when { grid-row: auto; } }
+.aviso { margin: 4px 0 14px; font: 400 11px/1.5 var(--mono); opacity: .7; max-width: 46ch; }
