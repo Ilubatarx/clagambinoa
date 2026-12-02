@@ -17,15 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100;400;600&family=Geist+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/styles.css">
-<script>
-  /* Tema antes de pintar, para evitar un parpadeo de color. */
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem('tema'); } catch (e) {}
-    if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', t);
-  })();
-</script>
+<script src="js/tema.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -208,6 +200,7 @@
         </div>
         <!-- Trampa para bots: las personas no ven este campo. -->
         <div class="hp" aria-hidden="true"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="aviso">Uso tus datos solo para responderte. No los guardo en una base de datos, no los comparto y no los uso para publicidad. Para pedir que borre tu mensaje, escríbeme a contacto@clagambinoa.cl.</p>
         <button type="submit" class="send">Enviar mensaje →</button>
         <p class="status" role="status" aria-live="polite"></p>
       </form>

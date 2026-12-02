@@ -1,0 +1,51 @@
+# ============================================================
+#  clagambinoa.cl — endurecimiento de Apache (cPanel)
+#  Cada bloque está envuelto en <IfModule> para que el sitio
+#  no se caiga si el hosting no tiene ese módulo.
+# ============================================================
+
+# --- 1. Sin listados de carpetas ni firmas del servidor -----
+Options -Indexes -MultiViews
+ServerSignature Off
+DirectoryIndex index.html
+
+# --- 2. Forzar HTTPS y dominio sin "www" --------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://clagambinoa.cl%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.clagambinoa\.cl$ [NC]
+  RewriteRule ^ https://clagambinoa.cl%{REQUEST_URI} [R=301,L]
+
+  # Bloquear archivos ocultos (.git, .env, .htaccess...) salvo .well-known (SSL)
+  RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+</IfModule>
+
+# --- 3. Archivos que nunca deben servirse -------------------
+<FilesMatch "(?i)(^README\.md$|\.(log|sql|bak|old|orig|swp|ini|env|lock|dist|sh|zip|tar|gz)$|~$)">
+  Require all denied
+</FilesMatch>
+
+# --- 4. Cabeceras de seguridad ------------------------------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # CSP: solo scripts propios (sin inline). El hash permite el <style> del <noscript>.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-2P8dCvr57zWRqF+SED2K3lirxrGkwVw6VDYH7HT52tg='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://yupanadev.clagambinoa.cl; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+
+# --- 5. Caché: estáticos largos, HTML/PHP siempre frescos ----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType application/pdf "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
