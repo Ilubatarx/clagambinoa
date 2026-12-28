@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bahía Quieta: cabañas a 350 metros de la playa</title>
+<meta name="description" content="Tres cabañas de madera para 2, 4 y 6 personas frente al mar, con parrilla, estufa y estacionamiento. Calcula tu estadía y reserva por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bahía Quieta: cabañas a 350 metros de la playa">
+<meta property="og:description" content="Cabañas para 2 a 6 personas frente al mar, desde $48.000 la noche.">
+<meta property="og:image" content="https://yupanadev.clagambinoa.cl/demos/cabanas/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1714">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salta" href="#cabanas">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <a class="marca" href="#inicio">Bahía Quieta</a>
+  <nav aria-label="Principal"><a href="#cabanas">Cabañas</a><a href="#lugar">El lugar</a><a href="#antes-de-venir">Antes de venir</a></nav>
+  <a class="btn" href="#reservar">Reservar</a>
+</header>
+
+<main>
+  <section class="portada" id="inicio" aria-labelledby="titulo">
+    <div class="foto"><img src="img/hero-2000.webp" srcset="img/hero-800.webp 800w, img/hero-1280.webp 1280w, img/hero-2000.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Cerros de roca que caen al mar con la luz del atardecer" fetchpriority="high"></div>
+    <h1 id="titulo"><span><b>Bahía</b></span> <span><b>Quieta</b></span></h1>
+    <div class="foto cerro" aria-hidden="true"><img src="img/cerro-2000.webp" srcset="img/cerro-800.webp 800w, img/cerro-1280.webp 1280w, img/cerro-2000.webp 2000w" sizes="100vw" width="2000" height="1583" alt=""></div>
+    <div class="pie-portada">
+      <p>Tres cabañas de madera a 350 metros de la playa, para 2, 4 y 6 personas.</p>
+      <form class="barra" id="barra">
+        <label>Llegada<input type="date" id="h-llega"></label>
+        <label>Salida<input type="date" id="h-sale"></label>
+        <label>Personas<select id="h-personas"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+        <button class="btn" type="submit">Ver el valor</button>
+      </form>
+      <a class="btn sin-js" href="#reservar">Ver valores</a>
+    </div>
+  </section>
+
+  <section class="intro">
+    <p>Estacionas en la puerta de tu cabaña y el resto se hace a pie: la playa, la parrilla y, cuando refresca, la estufa encendida.</p>
+  </section>
+
+  <section class="cabanas" id="cabanas" aria-labelledby="cabanas-t">
+    <div class="cab-cab">
+      <h2 id="cabanas-t">Las tres cabañas</h2>
+      <p>Todas tienen cocina equipada, ropa de cama, wifi y estacionamiento propio.</p>
+    </div>
+    <div class="fila">
+      <article style="--g:2.7">
+        <a href="#reservar" data-cabana="puelche" aria-label="Reservar la cabaña Puelche">
+          <div class="marco"><img src="img/puelche-960.webp" width="960" height="641" loading="lazy" alt="Living con sillón azul y dormitorio al fondo, todo en madera" style="object-position:86% 50%"></div>
+          <h3>Puelche</h3><p class="cupo">Para 2 personas</p><p>Un dormitorio y terraza.</p><p class="desde">Desde <b>$48.000</b> la noche</p>
+        </a>
+      </article>
+      <article style="--g:3.5">
+        <a href="#reservar" data-cabana="travesia" aria-label="Reservar la cabaña Travesía">
+          <div class="marco"><img src="img/travesia-960.webp" width="960" height="641" loading="lazy" alt="Cocina abierta y living de madera con mesa de centro" style="object-position:62% 50%"></div>
+          <h3>Travesía</h3><p class="cupo">Para 4 personas</p><p>Dos dormitorios y dos baños.</p><p class="desde">Desde <b>$68.000</b> la noche</p>
+        </a>
+      </article>
+      <article style="--g:4.7">
+        <a href="#reservar" data-cabana="surazo" aria-label="Reservar la cabaña Surazo">
+          <div class="marco"><img src="img/surazo-960.webp" width="960" height="641" loading="lazy" alt="Comedor con mesa blanca junto a la ventana y dormitorio a un costado" style="object-position:35% 50%"></div>
+          <h3>Surazo</h3><p class="cupo">Para 6 personas</p><p>Tres dormitorios y patio.</p><p class="desde">Desde <b>$92.000</b> la noche</p>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="reservar" id="reservar" aria-labelledby="reservar-t">
+    <form id="reserva" action="https://wa.me/56971717285" method="get">
+      <div class="res-cab">
+        <h2 id="reservar-t" tabindex="-1">Arma tu estadía</h2>
+        <p>Elige la cabaña y los días. El valor se calcula al momento y la reserva se envía por WhatsApp.</p>
+      </div>
+
+      <fieldset class="tarifas">
+        <legend>Cabaña y valor por noche</legend>
+        <p class="cab-tarifa" aria-hidden="true"><span></span><span>Baja</span><span>Alta</span></p>
+        <label><input type="radio" name="cabana" value="puelche"><span class="t-n">Puelche <small>hasta 2</small></span><span><i class="oculto">Temporada baja </i>$48.000</span><span><i class="oculto">Temporada alta </i>$65.000</span></label>
+        <label><input type="radio" name="cabana" value="travesia" checked><span class="t-n">Travesía <small>hasta 4</small></span><span><i class="oculto">Temporada baja </i>$68.000</span><span><i class="oculto">Temporada alta </i>$90.000</span></label>
+        <label><input type="radio" name="cabana" value="surazo"><span class="t-n">Surazo <small>hasta 6</small></span><span><i class="oculto">Temporada baja </i>$92.000</span><span><i class="oculto">Temporada alta </i>$120.000</span></label>
+        <p class="nota">Temporada alta: enero, febrero y fines de semana largos, con un mínimo de 2 noches. Si tus días caen en fin de semana largo, te confirmamos el valor por WhatsApp.</p>
+        <div class="campos">
+          <label for="personas">Personas<select id="personas"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+          <label for="nombre">Tu nombre<input id="nombre" type="text" autocomplete="name"></label>
+        </div>
+      </fieldset>
+
+      <div class="fechas">
+        <div class="cal-nav">
+          <p><span>Llegada</span><b id="f-llega">Elige el día</b></p><p><span>Salida</span><b id="f-sale">Elige el día</b></p>
+          <button type="button" id="antes" aria-label="Meses anteriores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button type="button" id="despues" aria-label="Meses siguientes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+        </div>
+        <div class="calendario" id="calendario"></div>
+        <noscript><p class="nota">Para elegir los días en el calendario necesitas JavaScript. También puedes escribirnos las fechas por WhatsApp.</p></noscript>
+        <div class="cierre">
+          <div class="resumen" id="resumen" aria-live="polite"></div>
+          <div><button class="btn" type="submit">Reservar por WhatsApp</button><p class="nota">Se abre WhatsApp con tu reserva escrita. Confirmamos la disponibilidad el mismo día.</p></div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="lugar" id="lugar" aria-labelledby="lugar-t">
+    <div class="playa"><img src="img/playa-2000.webp" srcset="img/playa-800.webp 800w, img/playa-1280.webp 1280w, img/playa-2000.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="Pasarela de madera entre dunas que baja hacia el mar"></div>
+    <div class="lugar-txt">
+      <h2 id="lugar-t">A la playa, caminando</h2>
+      <div><p>Son 350 metros desde tu puerta hasta la arena. El camino costero está pavimentado hasta el recinto y cada cabaña tiene su estacionamiento adentro.</p></div>
+    </div>
+    <div class="trio">
+      <img src="img/estufa-960.webp" width="960" height="1440" loading="lazy" alt="Estufa encendida junto a un muro de ladrillo">
+      <img src="img/cama-960.webp" width="960" height="768" loading="lazy" alt="Cama con ropa de lino gris junto a un muro de tablas blancas">
+      <img src="img/parrilla-960.webp" width="960" height="641" loading="lazy" alt="Parrilla a carbón con las brasas listas">
+    </div>
+  </section>
+
+  <section class="datos" id="antes-de-venir" aria-labelledby="datos-t">
+    <h2 id="datos-t">Antes de venir</h2>
+    <dl>
+      <div><dt>Llegada</dt><dd>Desde las 15:00</dd></div>
+      <div><dt>Salida</dt><dd>Hasta las 11:00</dd></div>
+      <div><dt>Recepción</dt><dd>De 9:00 a 21:00</dd></div>
+      <div><dt>Mascotas</dt><dd>Pequeñas, bienvenidas</dd></div>
+      <div><dt>Estufa</dt><dd>Pellet extra a $4.990</dd></div>
+      <div><dt>Aseo final</dt><dd>Incluido en el valor</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="final">
+  <div class="foto"><img src="img/ocaso-2000.webp" srcset="img/ocaso-800.webp 800w, img/ocaso-1280.webp 1280w, img/ocaso-2000.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="Mar en calma con la última luz de la tarde en el horizonte"></div>
+  <div class="final-txt">
+    <p class="grande">Tu semana frente al mar</p>
+    <a class="btn" href="#reservar">Reservar una cabaña</a>
+  </div>
+  <div class="legal">
+    <p>Web de demostración de <a href="https://yupanadev.clagambinoa.cl/">YupanaDev</a>. Bahía Quieta es un nombre de ejemplo.</p>
+    <p><a href="https://wa.me/56971717285?text=Hola%2C%20vi%20la%20demo%20de%20caba%C3%B1as%20y%20quiero%20una%20web%20as%C3%AD">Pedir una web así</a><a href="credits.html">Créditos de las fotos</a></p>
+  </div>
+</footer>
+
+<script src="reserva.js" defer></script>
+<script>
+new IntersectionObserver(([e])=>document.getElementById('nav').classList.toggle('fija',!e.isIntersecting&&e.boundingClientRect.top<120),{rootMargin:'-90px 0px 100% 0px',threshold:.99}).observe(document.querySelector('.pie-portada'))
+</script>
+</body>
+</html>
