@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pulso Gym: gimnasio de barrio con 24 clases a la semana</title>
+<meta name="description" content="Funcional, spinning, box y pilates, más sala de máquinas con profe. Plan mensual sin permanencia desde $29.990. Agenda tu clase de prueba.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pulso Gym: gimnasio de barrio con 24 clases a la semana">
+<meta property="og:description" content="Elige tu clase en el horario y agenda la prueba por WhatsApp.">
+<meta property="og:image" content="https://yupanadev.clagambinoa.cl/demos/gimnasio/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2338d9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salta" href="#clases">Saltar a las clases</a>
+<header class="nav" id="nav">
+  <a class="marca" href="#inicio">Pulso Gym</a>
+  <nav aria-label="Principal"><a href="#clases">Clases</a><a href="#horario">Horario</a><a href="#planes">Planes</a></nav>
+  <a class="btn" href="#horario">Agendar una clase</a>
+</header>
+<main>
+  <section class="portada" id="inicio" aria-labelledby="titulo">
+    <h1 id="titulo">Pulso<span class="oculto"> Gym</span></h1>
+    <div class="atleta">
+      <svg class="traza izq" viewBox="0 0 1000 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path pathLength="1" d="M0 60H700l14-9 13 9h22l9 8 16-64 17 96 13-40h20l16-14 18 14H1000"/></svg>
+      <svg class="traza der" viewBox="0 0 1000 120" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path pathLength="1" d="M0 60H120l14-9 13 9h22l9 8 16-64 17 96 13-40h20l16-14 18 14H1000"/></svg>
+      <img src="img/atleta-1140.webp" srcset="img/atleta-570.webp 570w, img/atleta-1140.webp 1140w" sizes="(max-width:700px) 105vw, 84vh" width="1140" height="1160" alt="Mujer con los brazos abiertos levantando una mancuerna en cada mano" fetchpriority="high">
+    </div>
+    <div class="pie">
+      <p>Gimnasio de barrio con 24 clases a la semana y sala de máquinas con profe.</p>
+      <div class="acciones"><a class="btn" href="#horario">Agendar una clase</a><a class="btn linea" href="#planes">Ver planes</a></div>
+    </div>
+  </section>
+
+  <section class="clases" id="clases" aria-labelledby="clases-t">
+    <h2 id="clases-t" class="oculto">Clases</h2>
+    <fieldset class="elige"><legend class="oculto">Elige una clase</legend>
+<label><input type="radio" name="clase" value="funcional" data-ppm="145"><span>Funcional</span></label>
+<label><input type="radio" name="clase" value="spinning" data-ppm="155"><span>Spinning</span></label>
+<label><input type="radio" name="clase" value="box" data-ppm="165" checked><span>Box</span></label>
+<label><input type="radio" name="clase" value="pilates" data-ppm="100"><span>Pilates</span></label>
+    </fieldset>
+    <div class="fotos"><img data-c="funcional" src="img/funcional-1280.webp" width="1280" height="853" loading="lazy" alt="Discos y barra apoyados en el rack"><img data-c="spinning" src="img/spinning-1280.webp" width="1280" height="853" loading="lazy" alt="Manos firmes en el manubrio de una bicicleta"><img data-c="box" src="img/box-1280.webp" width="1280" height="853" loading="lazy" alt="Guantes de box amarillos colgados de las cuerdas del ring" class="ve"><img data-c="pilates" src="img/pilates-1280.webp" width="1280" height="853" loading="lazy" alt="Persona estirándose sobre una cama de pilates"></div>
+    <div class="ritmo">
+      <canvas id="pulso" aria-hidden="true"></canvas>
+      <div class="ppm"><b id="ppm">165</b><button type="button" id="pausa" aria-pressed="false">Pausar el pulso</button></div>
+      <div class="desc" aria-live="polite"><p data-c="funcional" hidden>Circuito con pesas rusas, cuerda y tu propio peso. Se trabaja cerca de 145 pulsaciones por minuto.</p><p data-c="spinning" hidden>Bicicleta al ritmo de la música, con subidas y pausas. Se trabaja cerca de 155 pulsaciones por minuto.</p><p data-c="box">Guantes, saco y combinaciones. Sin golpes a la cabeza. Se trabaja cerca de 165 pulsaciones por minuto.</p><p data-c="pilates" hidden>Reformer y colchoneta para espalda, abdomen y postura. Se trabaja cerca de 100 pulsaciones por minuto.</p></div>
+    </div>
+  </section>
+
+  <section class="horario" id="horario" aria-labelledby="horario-t">
+    <div class="hor-cab"><h2 id="horario-t" tabindex="-1">Elige tu hora</h2><p>Toca una clase del horario y agenda tu prueba. La primera es gratis.</p></div>
+    <div class="dias-m" id="dias-m" hidden></div>
+    <div class="tabla"><table><caption class="oculto">Horario semanal de clases</caption><thead><tr><th scope="col"><span class="oculto">Hora</span></th><th scope="col"><span class="largo">Lunes</span><span class="corto" aria-hidden="true">Lun</span></th><th scope="col"><span class="largo">Martes</span><span class="corto" aria-hidden="true">Mar</span></th><th scope="col"><span class="largo">Miércoles</span><span class="corto" aria-hidden="true">Mié</span></th><th scope="col"><span class="largo">Jueves</span><span class="corto" aria-hidden="true">Jue</span></th><th scope="col"><span class="largo">Viernes</span><span class="corto" aria-hidden="true">Vie</span></th><th scope="col"><span class="largo">Sábado</span><span class="corto" aria-hidden="true">Sáb</span></th></tr></thead><tbody>
+<tr><th scope="row">07:00</th><td><button type=button data-c=funcional data-dia=0 data-hora=07:00 aria-pressed=false><span>Funcional</span></button></td><td><button type=button data-c=spinning data-dia=1 data-hora=07:00 aria-pressed=false><span>Spinning</span></button></td><td><button type=button data-c=funcional data-dia=2 data-hora=07:00 aria-pressed=false><span>Funcional</span></button></td><td><button type=button data-c=spinning data-dia=3 data-hora=07:00 aria-pressed=false><span>Spinning</span></button></td><td><button type=button data-c=funcional data-dia=4 data-hora=07:00 aria-pressed=false><span>Funcional</span></button></td><td></td></tr>
+<tr><th scope="row">09:30</th><td><button type=button data-c=pilates data-dia=0 data-hora=09:30 aria-pressed=false><span>Pilates</span></button></td><td></td><td><button type=button data-c=pilates data-dia=2 data-hora=09:30 aria-pressed=false><span>Pilates</span></button></td><td></td><td><button type=button data-c=pilates data-dia=4 data-hora=09:30 aria-pressed=false><span>Pilates</span></button></td><td><button type=button data-c=funcional data-dia=5 data-hora=09:30 aria-pressed=false><span>Funcional</span></button></td></tr>
+<tr><th scope="row">18:30</th><td><button type=button data-c=spinning data-dia=0 data-hora=18:30 aria-pressed=false><span>Spinning</span></button></td><td><button type=button data-c=box data-dia=1 data-hora=18:30 aria-pressed=false><span>Box</span></button></td><td><button type=button data-c=spinning data-dia=2 data-hora=18:30 aria-pressed=false><span>Spinning</span></button></td><td><button type=button data-c=box data-dia=3 data-hora=18:30 aria-pressed=false><span>Box</span></button></td><td><button type=button data-c=spinning data-dia=4 data-hora=18:30 aria-pressed=false><span>Spinning</span></button></td><td></td></tr>
+<tr><th scope="row">19:30</th><td><button type=button data-c=box data-dia=0 data-hora=19:30 aria-pressed=false><span>Box</span></button></td><td><button type=button data-c=funcional data-dia=1 data-hora=19:30 aria-pressed=false><span>Funcional</span></button></td><td><button type=button data-c=box data-dia=2 data-hora=19:30 aria-pressed=false><span>Box</span></button></td><td><button type=button data-c=funcional data-dia=3 data-hora=19:30 aria-pressed=false><span>Funcional</span></button></td><td><button type=button data-c=box data-dia=4 data-hora=19:30 aria-pressed=false><span>Box</span></button></td><td></td></tr>
+<tr><th scope="row">20:30</th><td><button type=button data-c=pilates data-dia=0 data-hora=20:30 aria-pressed=false><span>Pilates</span></button></td><td><button type=button data-c=spinning data-dia=1 data-hora=20:30 aria-pressed=false><span>Spinning</span></button></td><td><button type=button data-c=pilates data-dia=2 data-hora=20:30 aria-pressed=false><span>Pilates</span></button></td><td><button type=button data-c=spinning data-dia=3 data-hora=20:30 aria-pressed=false><span>Spinning</span></button></td><td><button type=button data-c=funcional data-dia=4 data-hora=20:30 aria-pressed=false><span>Funcional</span></button></td><td></td></tr>
+</tbody></table></div>
+    <form id="prueba" action="https://wa.me/56971717285" method="get">
+      <p class="eleccion" id="eleccion" aria-live="polite">Toca una clase del horario</p>
+      <label for="nombre">Tu nombre<input id="nombre" type="text" autocomplete="name" maxlength="60"></label>
+      <button class="btn" type="submit">Agendar por WhatsApp</button>
+    </form>
+    <noscript><p>Para agendar sin JavaScript, <a href="https://wa.me/56971717285">escríbenos por WhatsApp</a>.</p></noscript>
+  </section>
+
+  <section class="planes" id="planes" aria-labelledby="planes-t">
+    <div class="pla-cab"><h2 id="planes-t">Paga según lo que vengas</h2>
+      <div class="veces"><label for="veces">Vengo <output id="veces-n" for="veces">3 veces</output> por semana</label><input id="veces" type="range" min="1" max="6" value="3" step="1"></div>
+    </div>
+    <ul class="lista-planes">
+<li data-plan="mes"><h3>Mensual</h3><p>Todo el horario, sin permanencia</p><p class="valor"><b>$29.990</b> al mes</p><p class="visita-v" data-v></p></li>
+<li data-plan="est"><h3>Estudiante</h3><p>Hasta las 17:00, con tu pase escolar o TNE</p><p class="valor"><b>$22.990</b> al mes</p><p class="visita-v" data-v></p></li>
+<li data-plan="tri"><h3>Trimestral</h3><p>Se congela hasta 15 días</p><p class="valor"><b>$79.990</b> por tres meses</p><p class="visita-v" data-v></p></li>
+<li data-plan="dia"><h3>Pase diario</h3><p>Sala de máquinas y una clase</p><p class="valor"><b>$4.990</b> por día</p><p class="visita-v" data-v></p></li>
+    </ul>
+    <p class="nota">Los planes por mes incluyen la sala de máquinas, las clases, una evaluación inicial y una rutina que tu profe renueva cada mes.</p>
+  </section>
+
+  <section class="sala" aria-labelledby="sala-t">
+    <div class="sala-foto"><img src="img/sala-1920.webp" srcset="img/sala-900.webp 900w, img/sala-1920.webp 1920w" sizes="100vw" width="1920" height="940" loading="lazy" alt="Sala de máquinas con trotadoras, elípticas y poleas sobre piso de madera"></div>
+    <div class="sala-txt"><h2 id="sala-t">Avenida del Parque, sector centro</h2>
+      <dl><div><dt>Lunes a viernes</dt><dd>06:30 a 22:00</dd></div><div><dt>Sábado</dt><dd>09:00 a 14:00</dd></div><div><dt>Domingo</dt><dd>Cerrado</dd></div><div><dt>Estacionamiento</dt><dd>Gratis para socios</dd></div><div><dt>Casilleros</dt><dd>Trae tu candado</dd></div></dl>
+    </div>
+  </section>
+</main>
+<footer class="final">
+  <p>Web de demostración de <a href="https://yupanadev.clagambinoa.cl/">YupanaDev</a>. Pulso Gym, sus precios y horarios son de ejemplo.</p>
+  <p><a href="https://wa.me/56971717285?text=Hola%2C%20vi%20la%20demo%20del%20gimnasio%20y%20quiero%20una%20web%20as%C3%AD">Pedir una web así</a><a href="credits.html">Créditos de las fotos</a></p>
+</footer>
+<script src="gym.js" defer></script>
+</body>
+</html>
