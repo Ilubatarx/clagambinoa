@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bote Rojo: pescados y mariscos frente a la caleta</title>
+<meta name="description" content="Carta de mariscos con precios y reserva de mesa: elige el día, la hora y tu lugar en el plano del salón.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bote Rojo: pescados y mariscos frente a la caleta">
+<meta property="og:description" content="Mira la carta y elige tu mesa en el plano del salón.">
+<meta property="og:image" content="https://yupanadev.clagambinoa.cl/demos/mariscos/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a171d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salta" href="#carta">Saltar a la carta</a>
+<header class="nav" id="nav">
+  <a class="marca" href="#inicio">Bote Rojo</a>
+  <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#caleta">La caleta</a><a href="#visita">Horario</a></nav>
+  <a class="btn" href="#mesa">Reservar mesa</a>
+</header>
+
+<main>
+  <section class="mar" id="inicio" aria-labelledby="titulo">
+    <div class="agua fondo"><img src="img/mar-2000.webp" srcset="img/mar-900.webp 900w, img/mar-1400.webp 1400w, img/mar-2000.webp 2000w" sizes="max(100vw, 1100px)" width="2000" height="3000" alt="Un bote de pesca rojo en un mar oscuro, con cerros nevados detrás" fetchpriority="high"></div>
+    <h1 id="titulo"><span>Bote</span> <span>Rojo</span></h1>
+    <div class="agua frente" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/agua-alto-900.webp 900w, img/agua-alto-1400.webp 1400w" sizes="1100px"><img src="img/agua-ancho-2000.webp" srcset="img/agua-ancho-1400.webp 1400w, img/agua-ancho-2000.webp 2000w" sizes="100vw" width="2000" height="1410" alt=""></picture></div>
+    <div class="pie-portada">
+      <p>Pescados y mariscos frente a la caleta, de martes a domingo.</p>
+      <div class="acciones"><a class="btn rojo" href="#mesa">Elegir mi mesa</a><a class="btn linea" href="#carta">Ver la carta</a></div>
+    </div>
+    <p class="frase">El bote sale a las cinco. A las once sabemos qué hay de almuerzo.</p>
+  </section>
+
+  <section class="carta" id="carta" aria-labelledby="carta-t">
+    <div class="carta-cab"><h2 id="carta-t" tabindex="-1">La carta</h2><p>Marca lo que se te antoje y lo dejamos anotado en tu reserva.</p></div>
+    <div class="carta-cuerpo">
+      <div class="platos">
+<section class="grupo" aria-labelledby="g0"><h3 id="g0">Para picar</h3><ul>
+<li class="plato con-foto" data-id="ostiones" data-nombre="Ostiones a la parmesana" data-precio="13900"><img class="mini" src="img/ostiones-240.webp" width="240" height="240" loading="lazy" alt="Ostiones con queso derretido en su concha"><div><h4>Ostiones a la parmesana</h4><p>Ocho ostiones gratinados en su concha</p></div><b class="precio">$13.900</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Ostiones a la parmesana a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato con-foto" data-id="machas" data-nombre="Machas a la parmesana" data-precio="12900"><img class="mini" src="img/machas-240.webp" width="240" height="240" loading="lazy" alt="Machas gratinadas en un plato de greda"><div><h4>Machas a la parmesana</h4><p>Diez machas con queso, vino blanco y mantequilla</p></div><b class="precio">$12.900</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Machas a la parmesana a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato" data-id="ceviche" data-nombre="Ceviche de reineta" data-precio="11900"><div><h4>Ceviche de reineta</h4><p>Limón de Pica, cebolla morada y cilantro</p></div><b class="precio">$11.900</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Ceviche de reineta a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato" data-id="empanadas" data-nombre="Empanadas de camarón queso" data-precio="8500"><div><h4>Empanadas de camarón queso</h4><p>Tres empanadas fritas al momento</p></div><b class="precio">$8.500</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Empanadas de camarón queso a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+</ul></section>
+<section class="grupo" aria-labelledby="g1"><h3 id="g1">De la olla</h3><ul>
+<li class="plato con-foto" data-id="paila" data-nombre="Paila marina" data-precio="12900"><img class="mini" src="img/paila-240.webp" width="240" height="240" loading="lazy" alt="Paila de greda con caldo, almeja, chorito y pescado"><div><h4>Paila marina</h4><p>Choritos, almejas, machas y pescado en greda</p></div><b class="precio">$12.900</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Paila marina a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato con-foto" data-id="pilpil" data-nombre="Camarones al pilpil" data-precio="11500"><img class="mini" src="img/pilpil-240.webp" width="240" height="240" loading="lazy" alt="Camarones dorados con ajo y hierbas en una fuente blanca"><div><h4>Camarones al pilpil</h4><p>Ajo, cacho de cabra y aceite de oliva</p></div><b class="precio">$11.500</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Camarones al pilpil a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato" data-id="chupe" data-nombre="Chupe de jaiba" data-precio="13500"><div><h4>Chupe de jaiba</h4><p>Pan remojado en leche, crema y queso gratinado</p></div><b class="precio">$13.500</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Chupe de jaiba a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato con-foto" data-id="choritos" data-nombre="Choritos al vino blanco" data-precio="9900"><img class="mini" src="img/choritos-240.webp" width="240" height="240" loading="lazy" alt="Choritos abiertos en una fuente blanca"><div><h4>Choritos al vino blanco</h4><p>Con ajo, perejil y pan amasado</p></div><b class="precio">$9.900</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Choritos al vino blanco a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+</ul></section>
+<section class="grupo" aria-labelledby="g2"><h3 id="g2">Del sartén y la plancha</h3><ul>
+<li class="plato" data-id="merluza" data-nombre="Merluza frita" data-precio="10900"><div><h4>Merluza frita</h4><p>Con papas fritas o ensalada chilena</p></div><b class="precio">$10.900</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Merluza frita a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato" data-id="reineta" data-nombre="Reineta a la mantequilla" data-precio="13500"><div><h4>Reineta a la mantequilla</h4><p>Con puré rústico y alcaparras</p></div><b class="precio">$13.500</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Reineta a la mantequilla a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato" data-id="congrio" data-nombre="Congrio a la plancha" data-precio="16900"><div><h4>Congrio a la plancha</h4><p>Con papas cocidas y pebre</p></div><b class="precio">$16.900</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Congrio a la plancha a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+</ul></section>
+<section class="grupo" aria-labelledby="g3"><h3 id="g3">Para tomar</h3><ul>
+<li class="plato con-foto" data-id="pisco" data-nombre="Pisco sour" data-precio="5500"><img class="mini" src="img/pisco-240.webp" width="240" height="240" loading="lazy" alt="Copa de pisco sour con espuma"><div><h4>Pisco sour</h4><p>Con limón de Pica</p></div><b class="precio">$5.500</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Pisco sour a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato" data-id="vino" data-nombre="Copa de sauvignon blanc" data-precio="4900"><div><h4>Copa de sauvignon blanc</h4><p>Del valle de Leyda</p></div><b class="precio">$4.900</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Copa de sauvignon blanc a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+<li class="plato" data-id="limonada" data-nombre="Limonada con menta" data-precio="3900"><div><h4>Limonada con menta</h4><p>Medio litro</p></div><b class="precio">$3.900</b><button type="button" class="mas" aria-pressed="false" aria-label="Agregar Limonada con menta a mi mesa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12"/><path d="M4 10h12"/></svg></button></li>
+</ul></section>
+      </div>
+      <div class="visor" aria-hidden="true"><img data-foto="ostiones" src="img/ostiones-960.webp" width="960" height="1200" loading="lazy" alt=""><img data-foto="machas" src="img/machas-960.webp" width="960" height="1200" loading="lazy" alt=""><img data-foto="paila" src="img/paila-960.webp" width="960" height="1200" loading="lazy" alt=""><img data-foto="pilpil" src="img/pilpil-960.webp" width="960" height="1200" loading="lazy" alt=""><img data-foto="choritos" src="img/choritos-960.webp" width="960" height="1200" loading="lazy" alt=""><img data-foto="pisco" src="img/pisco-960.webp" width="960" height="1200" loading="lazy" alt=""></div>
+    </div>
+  </section>
+
+  <section class="caleta" id="caleta" aria-labelledby="caleta-t">
+    <div class="caleta-foto"><img src="img/caleta-2000.webp" srcset="img/caleta-900.webp 900w, img/caleta-2000.webp 2000w" sizes="100vw" width="2000" height="1125" loading="lazy" alt="Bote rojo sobre agua transparente"></div>
+    <div class="caleta-txt"><h2 id="caleta-t">Si hoy no salió congrio, hoy no hay congrio</h2><p>Compramos en la caleta, a los mismos botes que ves desde la ventana. Por eso algunos platos se acaban antes de las tres.</p></div>
+  </section>
+
+  <section class="reserva" id="mesa" aria-labelledby="mesa-t">
+    <form id="reserva" action="https://wa.me/56971717285" method="get">
+      <div class="res-cab"><h2 id="mesa-t" tabindex="-1">Elige tu mesa</h2></div>
+      <div class="datos-res">
+        <fieldset class="dias"><legend>Día</legend><div id="dias" class="tira"></div></fieldset>
+        <fieldset><legend>Hora</legend><div id="horas" class="tira horas"></div></fieldset>
+        <div class="par">
+          <div class="cuantos"><span id="p-t">Personas</span><div role="group" aria-labelledby="p-t"><button type="button" id="menos" aria-label="Una persona menos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><output id="personas" aria-live="polite">2</output><button type="button" id="suma" aria-label="Una persona más"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></div></div>
+          <label for="nombre">Tu nombre<input id="nombre" type="text" autocomplete="name" maxlength="60"></label>
+        </div>
+        <noscript><p>Para elegir la mesa en el plano necesitas JavaScript. También puedes <a href="https://wa.me/56971717285">reservar escribiéndonos por WhatsApp</a>.</p></noscript>
+      </div>
+      <fieldset class="plano-caja">
+        <legend class="oculto">Mesa</legend>
+        <div class="plano" id="plano">
+          <svg class="muros" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true"><path class="ola" d="M0 22q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0"/><path d="M2 52H740V638H2Z"/><path class="vidrio" d="M30 52H700"/><path d="M740 290v100" class="paso"/><path class="terr" d="M740 52H998V638H740"/><path d="M430 638V540H700"/></svg>
+          <span class="rot mar-r" aria-hidden="true">Vista al mar</span><span class="rot terr-r" aria-hidden="true">Terraza</span><span class="rot coc-r" aria-hidden="true">Cocina</span>
+<label class="mesa c2" style="--x:9%;--y:17%"><input type="radio" name="mesa" value="1" data-cupo="2" data-donde="junto a la ventana"><span class="oculto">Mesa 1, junto a la ventana, hasta 2 personas</span><i aria-hidden="true">1</i></label>
+<label class="mesa c2" style="--x:26%;--y:17%"><input type="radio" name="mesa" value="2" data-cupo="2" data-donde="junto a la ventana"><span class="oculto">Mesa 2, junto a la ventana, hasta 2 personas</span><i aria-hidden="true">2</i></label>
+<label class="mesa c2" style="--x:43%;--y:17%"><input type="radio" name="mesa" value="3" data-cupo="2" data-donde="junto a la ventana"><span class="oculto">Mesa 3, junto a la ventana, hasta 2 personas</span><i aria-hidden="true">3</i></label>
+<label class="mesa c4" style="--x:62%;--y:17%"><input type="radio" name="mesa" value="4" data-cupo="4" data-donde="junto a la ventana"><span class="oculto">Mesa 4, junto a la ventana, hasta 4 personas</span><i aria-hidden="true">4</i></label>
+<label class="mesa c4" style="--x:12%;--y:49%"><input type="radio" name="mesa" value="5" data-cupo="4" data-donde="en el salón"><span class="oculto">Mesa 5, en el salón, hasta 4 personas</span><i aria-hidden="true">5</i></label>
+<label class="mesa c4" style="--x:33%;--y:49%"><input type="radio" name="mesa" value="6" data-cupo="4" data-donde="en el salón"><span class="oculto">Mesa 6, en el salón, hasta 4 personas</span><i aria-hidden="true">6</i></label>
+<label class="mesa c6" style="--x:56%;--y:49%"><input type="radio" name="mesa" value="7" data-cupo="6" data-donde="en el salón"><span class="oculto">Mesa 7, en el salón, hasta 6 personas</span><i aria-hidden="true">7</i></label>
+<label class="mesa c4" style="--x:12%;--y:80%"><input type="radio" name="mesa" value="8" data-cupo="4" data-donde="en el salón"><span class="oculto">Mesa 8, en el salón, hasta 4 personas</span><i aria-hidden="true">8</i></label>
+<label class="mesa c2" style="--x:31%;--y:80%"><input type="radio" name="mesa" value="9" data-cupo="2" data-donde="en el salón"><span class="oculto">Mesa 9, en el salón, hasta 2 personas</span><i aria-hidden="true">9</i></label>
+<label class="mesa c4" style="--x:87%;--y:20%"><input type="radio" name="mesa" value="10" data-cupo="4" data-donde="en la terraza"><span class="oculto">Mesa 10, en la terraza, hasta 4 personas</span><i aria-hidden="true">10</i></label>
+<label class="mesa c4" style="--x:87%;--y:49%"><input type="radio" name="mesa" value="11" data-cupo="4" data-donde="en la terraza"><span class="oculto">Mesa 11, en la terraza, hasta 4 personas</span><i aria-hidden="true">11</i></label>
+<label class="mesa c6" style="--x:87%;--y:79%"><input type="radio" name="mesa" value="12" data-cupo="6" data-donde="en la terraza"><span class="oculto">Mesa 12, en la terraza, hasta 6 personas</span><i aria-hidden="true">12</i></label>
+        </div>
+        <ul class="clave" aria-hidden="true"><li><i></i>Libre</li><li><i class="tuya"></i>Tu mesa</li><li><i class="no"></i>Ocupada o chica</li></ul>
+      </fieldset>
+      <div class="cierre">
+        <div id="resumen" aria-live="polite"></div>
+        <button class="btn rojo" type="submit">Reservar por WhatsApp</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="visita" id="visita" aria-labelledby="visita-t">
+    <h2 id="visita-t">Te esperamos en la caleta</h2>
+    <dl>
+      <div><dt>Martes y miércoles</dt><dd>13:00 a 17:00</dd></div>
+      <div><dt>Jueves a sábado</dt><dd>13:00 a 17:00 y 19:30 a 23:00</dd></div>
+      <div><dt>Domingo</dt><dd>13:00 a 17:00</dd></div>
+      <div><dt>Lunes</dt><dd>Cerrado</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="final">
+  <p>Web de demostración de <a href="https://yupanadev.clagambinoa.cl/">YupanaDev</a>. Bote Rojo, sus precios y sus mesas son de ejemplo.</p>
+  <p><a href="https://wa.me/56971717285?text=Hola%2C%20vi%20la%20demo%20de%20mariscos%20y%20quiero%20una%20web%20as%C3%AD">Pedir una web así</a><a href="credits.html">Créditos de las fotos</a></p>
+</footer>
+<div class="barra-mesa" id="barra-mesa" hidden><span></span><a class="btn rojo" href="#mesa">Elegir mi mesa</a></div>
+<script src="reserva.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Demos de YupanaDev: webs de muestra por rubro</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Diez webs de muestra hechas por YupanaDev: pizzerías, sushi, clínica dental, cabañas, gimnasio, barbería, ferretería, propiedades y climatización. Pruébalas desde tu teléfono.">
+<meta name="theme-color" content="#070707">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707; --panel:#0e0e0d; --ink:#f4f1ea; --soft:#bdb8ac; --mute:#948f84;
+  --acc:#f2b233; --acc-ink:#0b0a07; --line:#ffffff1a; --line2:#ffffff2e;
+  --display:"Big Shoulders Display", "Arial Narrow", sans-serif; --sans:Manrope, system-ui, sans-serif;
+  --pad:clamp(20px, 4vw, 44px); --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--acc-ink);padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.label{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:0}
+.label b{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-acc{background:var(--acc);color:var(--acc-ink)} .btn-acc:hover{background:#ffc95a}
+.btn-line{border-color:var(--line2);color:var(--ink)} .btn-line:hover{border-color:var(--ink)}
+
+/* Cabecera */
+.top{position:fixed;inset:0 0 auto;z-index:20;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;mix-blend-mode:difference}
+.top a{color:#fff;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.14em}
+.brand svg{width:22px;height:22px}
+.top nav{display:flex;align-items:center;gap:24px;font-size:13px;letter-spacing:.06em}
+.top .wa{border:1px solid #fff;border-radius:999px;padding:9px 16px}
+
+/* Fondo de semillas (CSS, sin canvas) */
+.field{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(circle at 50% 50%, #ffffff12 1.6px, transparent 2.2px) 0 0/44px 44px;
+  -webkit-mask:linear-gradient(90deg,#000 0,#0000 46%);mask:linear-gradient(90deg,#000 0,#0000 46%)}
+
+/* Vitrina */
+.room{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px, 4vw, 64px);padding:86px var(--pad) 20px;min-height:100svh}
+.side{display:flex;flex-direction:column;min-height:0}
+h1{font:800 clamp(38px, 3.7vw, 58px)/.92 var(--display);text-transform:uppercase;margin:14px 0 0}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--soft);margin:12px 0 0;max-width:52ch;font-size:15px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--soft);font:500 13px/1 var(--sans);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.chip i{width:8px;height:8px;border-radius:50%;background:#ffffff40;transition:background .2s}
+.chip .n{color:var(--mute);font-size:12px}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{border-color:var(--acc);color:var(--ink)}
+.chip[aria-pressed="true"] i{background:var(--acc)}
+
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row a{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:baseline;column-gap:12px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);position:relative}
+.row a::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffffff30;align-self:center;transition:background .25s,transform .25s var(--ease)}
+.row .thumb,.row .does,.row .rub{display:none}
+.row .name{font:700 clamp(19px, 1.55vw, 23px)/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;transition:color .2s,transform .35s var(--ease)}
+.row .price{font-size:13px;color:var(--mute);white-space:nowrap}
+.row.on a::before{background:var(--acc);transform:scale(1.4)}
+.row.on .name{color:var(--acc);transform:translateX(6px)}
+.row.on .price{color:var(--ink)}
+.side-foot{margin-top:auto;padding-top:14px;display:grid;gap:6px;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.side-foot a{color:var(--soft)}
+.side-foot a:hover{color:var(--ink)}
+
+.stage{position:sticky;top:86px;align-self:start;height:calc(100svh - 106px);display:flex;flex-direction:column;gap:18px;min-height:0}
+.frame{text-decoration:none;color:inherit;flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--panel)}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.bar .dots{display:flex;gap:6px}
+.bar .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff30}
+.bar .dots i:last-child{background:var(--acc)}
+.shot{position:relative;flex:1;min-height:0;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .25s var(--ease),transform .9s var(--ease)}
+.shot img.out{opacity:0;transform:scale(1.02)}
+.frame:hover .shot img{transform:scale(1.015)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:center}
+.cap h2{font:800 clamp(28px, 2.6vw, 40px)/1 var(--display);text-transform:uppercase;margin:0}
+.cap p{margin:0;color:var(--soft);font-size:15px;max-width:60ch}
+.cap .meta{font-size:13px;color:var(--mute)}
+.cap .meta b{color:var(--acc);font-weight:700}
+.cap .btn{grid-row:1/4;grid-column:2}
+
+@media (max-width: 1000px){
+  .room{grid-template-columns:1fr;padding-top:88px}
+  .stage{display:none}
+  .field{-webkit-mask:none;mask:none;opacity:.5}
+  .list{display:grid;gap:28px;border:0}
+  .row a{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:0;border:0}
+  .row a::before{display:none}
+  .row .thumb{display:block;grid-column:1/-1;aspect-ratio:16/10;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
+  .row .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .row .does{display:block;grid-column:1/-1;color:var(--soft);font-size:15px}
+  .row .rub{display:block;grid-column:1/-1;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+  .row .price{color:var(--acc);font-weight:700}
+  .row.on .name{transform:none;color:var(--ink)}
+  .top nav .home{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .shot img,.row .name,.row a::before,.btn{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#lista">Saltar a las demos</a>
+<div class="field" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="YupanaDev, ir al inicio">
+    <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="4" r="2.4" fill="currentColor"/><circle cx="11" cy="4" r="2.4" fill="currentColor"/><circle cx="18" cy="4" r="2.4" fill="currentColor"/><circle cx="11" cy="11" r="2.4" fill="currentColor"/><circle cx="18" cy="11" r="2.4" fill="currentColor"/><circle cx="18" cy="18" r="2.4" fill="currentColor"/></svg>
+    YUPANADEV
+  </a>
+  <nav aria-label="Principal">
+    <a class="home" href="../">Inicio</a>
+    <a class="wa" href="https://wa.me/56971717285?text=Hola%2C%20vi%20las%20demos%20de%20YupanaDev">WhatsApp</a>
+  </nav>
+</header>
+
+<main class="room">
+  <div class="side">
+    <p class="label"><b>●</b>&nbsp; Demos · 10 webs de muestra</p>
+    <h1>Así podría verse la web de <em>tu negocio</em></h1>
+    <p class="lead">Ábrelas y úsalas desde tu teléfono. Cada una recibe pedidos, agenda horas o arma cotizaciones, y todo llega a WhatsApp.</p>
+    <div class="filter" role="group" aria-label="Filtrar por lo que hace la web">
+      <button class="chip" type="button" data-f="todas" aria-pressed="true"><i aria-hidden="true"></i>Todas <span class="n">10</span></button>
+      <button class="chip" type="button" data-f="pedidos" aria-pressed="false"><i aria-hidden="true"></i>Recibir pedidos <span class="n">3</span></button>
+      <button class="chip" type="button" data-f="horas" aria-pressed="false"><i aria-hidden="true"></i>Agendar y reservar <span class="n">6</span></button>
+      <button class="chip" type="button" data-f="cotizar" aria-pressed="false"><i aria-hidden="true"></i>Cotizar y buscar <span class="n">3</span></button>
+    </div>
+    <ol class="list" id="lista" aria-label="Demos">
+      <li class="row" data-f="pedidos horas" data-img="img/demo-mariscos.webp" data-url="bote-rojo.cl">
+        <a href="mariscos/">
+          <span class="thumb"><img src="img/demo-mariscos.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="name">Bote Rojo, pescados y mariscos</span>
+          <span class="price">Desde $270.000</span>
+          <span class="does">Carta con precios y plano del salón: el cliente elige su mesa, deja platos anotados y la reserva llega a WhatsApp.</span>
+          <span class="rub">Restaurante</span>
+        </a>
+      </li>
+      <li class="row" data-f="pedidos" data-img="img/demo-pizzeria.webp" data-url="orbita-pizzalab.cl">
+        <a href="pizzeria/">
+          <span class="thumb"><img src="img/demo-pizzeria.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="name">Órbita Pizza Lab</span>
+          <span class="price">Desde $270.000</span>
+          <span class="does">Carta interactiva: la pizza y sus ingredientes flotan, se personaliza y el pedido llega por WhatsApp.</span>
+          <span class="rub">Gastronomía</span>
+        </a>
+      </li>
+      <li class="row" data-f="pedidos" data-img="img/demo-sushi.webp" data-url="nami-sushi.cl">
+        <a href="sushi/">
+          <span class="thumb"><img src="img/demo-sushi.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="name">Nami Sushi</span>
+          <span class="price">Desde $270.000</span>
+          <span class="does">Arma tu promo, elige sector de despacho y el pedido llega listo por WhatsApp.</span>
+          <span class="rub">Sushi y delivery</span>
+        </a>
+      </li>
+      <li class="row" data-f="horas" data-img="img/demo-barberia.webp" data-url="corte-puerto.cl" data-pos="0 50%">
+        <a href="barberia/">
+          <span class="thumb"><img src="img/demo-barberia.webp" alt="" width="800" height="500" loading="lazy" decoding="async" style="object-position:0 50%"></span>
+          <span class="name">Corte Puerto</span>
+          <span class="price">Desde $230.000</span>
+          <span class="does">Web estilo calle: el cliente elige barbero, servicio y hora libre, y la reserva llega a WhatsApp.</span>
+          <span class="rub">Barbería</span>
+        </a>
+      </li>
+      <li class="row" data-f="horas" data-img="img/demo-clinica-dental.webp" data-url="marea-dental.cl">
+        <a href="clinica-dental/">
+          <span class="thumb"><img src="img/demo-clinica-dental.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="name">Marea Dental</span>
+          <span class="price">Desde $230.000</span>
+          <span class="does">Reserva de hora en cuatro pasos y tratamientos con precio a la vista.</span>
+          <span class="rub">Clínica dental</span>
+        </a>
+      </li>
+      <li class="row" data-f="horas" data-img="img/demo-cabanas-2.webp" data-url="bahia-quieta.cl">
+        <a href="cabanas/">
+          <span class="thumb"><img src="img/demo-cabanas-2.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="name">Cabañas Bahía Quieta</span>
+          <span class="price">Desde $230.000</span>
+          <span class="does">Calcula noches y total por temporada, y deja la reserva lista en WhatsApp.</span>
+          <span class="rub">Alojamiento</span>
+        </a>
+      </li>
+      <li class="row" data-f="horas" data-img="img/demo-gimnasio.webp" data-url="pulso-gym.cl">
+        <a href="gimnasio/">
+          <span class="thumb"><img src="img/demo-gimnasio.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="name">Pulso Gym</span>
+          <span class="price">Desde $230.000</span>
+          <span class="does">Planes, horario de clases filtrable y clase de prueba agendada por WhatsApp.</span>
+          <span class="rub">Gimnasio</span>
+        </a>
+      </li>
+      <li class="row" data-f="horas cotizar" data-img="img/demo-climatizacion.webp" data-url="ventisca-clima.cl">
+        <a href="climatizacion/">
+          <span class="thumb"><img src="img/demo-climatizacion.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="name">Ventisca Clima</span>
+          <span class="price">Desde $230.000</span>
+          <span class="does">Cotizador de BTU con precio estimado y visita técnica agendada.</span>
+          <span class="rub">Servicio técnico</span>
+        </a>
+      </li>
+      <li class="row" data-f="cotizar" data-img="img/demo-ferreteria.webp" data-url="el-perno.cl">
+        <a href="ferreteria/">
+          <span class="thumb"><img src="img/demo-ferreteria.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="name">Ferretería El Perno</span>
+          <span class="price">Desde $270.000</span>
+          <span class="does">Catálogo con buscador y lista de cotización que se envía por WhatsApp.</span>
+          <span class="rub">Comercio</span>
+        </a>
+      </li>
+      <li class="row" data-f="cotizar" data-img="img/demo-propiedades.webp" data-url="faro-propiedades.cl">
+        <a href="propiedades/">
+          <span class="thumb"><img src="img/demo-propiedades.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="name">Faro Propiedades</span>
+          <span class="price">Desde $270.000</span>
+          <span class="does">Buscador con mapa, favoritos, simulador de dividendo y visitas por WhatsApp.</span>
+          <span class="rub">Corredora de propiedades</span>
+        </a>
+      </li>
+    </ol>
+    <div class="side-foot">
+      <span>¿Tu rubro no está? <a href="https://wa.me/56971717285?text=Hola%2C%20vi%20las%20demos%20de%20YupanaDev%20y%20quiero%20una%20web%20para%20mi%20negocio">Cuéntanos qué vendes</a> y te cotizamos por escrito.</span>
+      <span>Marcas, fotos y precios de las demos son de ejemplo. Nuestros precios son el total de la boleta de honorarios, sin IVA. <a href="../privacidad.html">Privacidad</a></span>
+    </div>
+  </div>
+
+  <section class="stage" aria-label="Vista previa">
+    <a class="frame" id="pv-frame" href="mariscos/" tabindex="-1" aria-hidden="true">
+      <span class="bar"><span class="dots"><i></i><i></i><i></i></span><span id="pv-url">bote-rojo.cl</span></span>
+      <span class="shot"><img id="pv-img" src="img/demo-mariscos.webp" alt="" width="800" height="500"></span>
+    </a>
+    <div class="cap">
+      <h2 id="pv-name">Bote Rojo, pescados y mariscos</h2>
+      <p id="pv-does">Carta con precios y plano del salón: el cliente elige su mesa, deja platos anotados y la reserva llega a WhatsApp.</p>
+      <span class="meta"><span id="pv-rub">Restaurante</span> · <b id="pv-price">Desde $270.000</b></span>
+      <a class="btn btn-acc" id="pv-open" href="mariscos/">Abrir demo ↗</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const rows = [...document.querySelectorAll('.row')];
+  const chips = [...document.querySelectorAll('.chip')];
+  const wide = matchMedia('(min-width: 1001px)');
+  const pv = { img: $('pv-img'), url: $('pv-url'), name: $('pv-name'), does: $('pv-does'), rub: $('pv-rub'), price: $('pv-price'), open: $('pv-open'), frame: $('pv-frame') };
+  let active = null, t = 0;
+  const preload = () => rows.forEach((r) => { const i = new Image(); i.src = r.dataset.img; });
+  ('requestIdleCallback' in window) ? requestIdleCallback(preload) : setTimeout(preload, 1200);
+  const show = (row) => {
+    if (!row || row === active) return;
+    if (active) active.classList.remove('on');
+    active = row; row.classList.add('on');
+    if (!wide.matches) return;
+    const href = row.querySelector('a').getAttribute('href');
+    pv.url.textContent = row.dataset.url;
+    pv.name.textContent = row.querySelector('.name').textContent;
+    pv.does.textContent = row.querySelector('.does').textContent;
+    pv.rub.textContent = row.querySelector('.rub').textContent;
+    pv.price.textContent = row.querySelector('.price').textContent;
+    pv.open.href = href; pv.frame.href = href;
+    clearTimeout(t); pv.img.classList.add('out');
+    t = setTimeout(() => {
+      pv.img.src = row.dataset.img; pv.img.style.objectPosition = row.dataset.pos || '';
+      pv.img.decode().catch(() => {}).then(() => pv.img.classList.remove('out'));
+    }, 130);
+  };
+  rows.forEach((r) => {
+    r.addEventListener('pointerenter', () => show(r));
+    r.querySelector('a').addEventListener('focus', () => show(r));
+  });
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const f = c.dataset.f;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    rows.forEach((r) => { r.hidden = f !== 'todas' && !r.dataset.f.split(' ').includes(f); });
+    active && active.classList.remove('on'); active = null;
+    show(rows.find((r) => !r.hidden));
+  }));
+  show(rows[0]);
+})();
+</script>
+</body>
+</html>
