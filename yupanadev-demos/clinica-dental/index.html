@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marea Dental · Clínica dental</title>
+<meta name="description" content="Clínica dental de barrio. Reserva tu hora en línea: evaluación, urgencias, ortodoncia, blanqueamiento e implantes. Fonasa e Isapres.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Marea Dental · Clínica dental">
+<meta property="og:description" content="Reserva tu hora al dentista en un minuto.">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://yupanadev.clagambinoa.cl/demos/clinica-dental/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Marea Dental, inicio">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c-4 0-5.5 2-9 2-3 0-4 3-3.4 6.5.8 4.6 2.6 6.6 3.4 11 .5 3 1.2 4.5 2.6 4.5 2.2 0 2-6.5 6.4-6.5s4.2 6.5 6.4 6.5c1.4 0 2.1-1.5 2.6-4.5.8-4.4 2.6-6.4 3.4-11C28.9 9 28 6 25 6c-3.5 0-5-2-9-2z" fill="var(--accent)"/><path d="M7 13.5c3 2.4 15 2.4 18 0" stroke="var(--bg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      Marea Dental
+    </a>
+    <nav aria-label="Principal"><ul>
+      <li><a class="u" href="#tratamientos">Tratamientos</a></li>
+      <li><a class="u" href="#equipo">Equipo</a></li>
+      <li><a class="u" href="#visita">Cómo llegar</a></li>
+    </ul></nav>
+    <a class="btn" href="#reserva">Reservar hora</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="foto" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="img/portada-movil.webp"><img src="img/portada-1280.webp" srcset="img/portada-1280.webp 1280w, img/portada-1920.webp 1920w" sizes="100vw" width="1280" height="853" alt="" fetchpriority="high"></picture></div>
+    <h1 id="h1"><span>Sin miedo</span> <span>al dentista</span></h1>
+    <img class="delante" src="img/dentista-1280.webp" srcset="img/dentista-1280.webp 640w, img/dentista-1920.webp 960w" sizes="50vw" width="640" height="853" alt="" aria-hidden="true">
+    <div class="copy">
+      <p class="lead">Te explicamos todo antes de empezar y partes con el presupuesto por escrito. Atendemos adultos y niños desde los 3 años.</p>
+      <div class="proximas" id="proximas" hidden>
+        <h2>Próximas horas libres</h2>
+        <div class="horas" id="horas"></div>
+      </div>
+      <div class="ctas">
+        <a class="btn" href="#reserva">Reservar mi hora</a>
+        <a class="btn line" href="#tratamientos">Ver valores</a>
+      </div>
+    </div>
+    <svg class="sonrisa" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 19 100 0V10H0Z"/></svg>
+  </section>
+
+  <section class="s" id="reserva" aria-labelledby="hReserva">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="hReserva">Reserva tu hora en cuatro pasos</h2>
+        <p>Elige qué necesitas y te mostramos solo las horas libres de verdad. El resumen se arma mientras eliges.</p>
+      </div>
+      <div class="book">
+        <div class="panel">
+          <div id="flow">
+            <div class="step" id="st1"><div class="label"><span class="num">1</span>¿Qué necesitas?</div><div class="chips" id="tChips" role="group" aria-label="Tratamiento"></div></div>
+            <div class="step" id="st2"><div class="label"><span class="num">2</span>¿Con quién?</div><div class="chips" id="pChips" role="group" aria-label="Profesional"></div></div>
+            <div class="step" id="st3"><div class="label"><span class="num">3</span>Día y hora <span class="muted" id="monthLbl" style="font:500 .9rem var(--body)"></span></div>
+              <div class="days" id="days" role="group" aria-label="Día"></div>
+              <div class="slots" id="slots" role="group" aria-label="Hora"></div>
+            </div>
+            <form class="step" id="form" novalidate>
+              <div class="label"><span class="num">4</span>Tus datos</div>
+              <div class="grid2">
+                <label class="f" for="nombre">Nombre y apellido<input id="nombre" name="nombre" autocomplete="name"><span class="err" id="e-nombre"></span></label>
+                <label class="f" for="fono">Celular<input id="fono" name="fono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678"><span class="err" id="e-fono"></span></label>
+                <label class="f" for="prevision">Previsión<select id="prevision" name="prevision"><option>Fonasa</option><option>Isapre</option><option>Particular</option></select></label>
+                <label class="f" for="nota">Comentario (opcional)<input id="nota" name="nota" placeholder="Ej.: me duele una muela"></label>
+              </div>
+              <label class="consent" for="ok"><input type="checkbox" id="ok" name="ok"><span>Acepto que la clínica use mis datos solo para agendar y recordarme la hora, según la Ley 21.719 de protección de datos personales.</span></label>
+              <span class="err" id="e-ok"></span>
+            </form>
+          </div>
+          <div class="done" id="done" hidden></div>
+          <div class="mine" id="mine" hidden><b>Mis horas en este teléfono</b><ul id="mineList"></ul></div>
+        </div>
+        <aside class="ticket" aria-label="Resumen de la reserva">
+          <span class="tl">Tu reserva</span>
+          <dl>
+            <div><dt>Tratamiento</dt><dd id="tkT"></dd></div>
+            <div><dt>Profesional</dt><dd id="tkP"></dd></div>
+            <div><dt>Día y hora</dt><dd id="tkD"></dd></div>
+          </dl>
+          <div class="tot"><span>Valor desde<br><small>particular, referencial</small></span><b id="tkV"></b></div>
+          <button class="btn" id="go" type="submit" form="form" disabled>Confirmar hora</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="tratamientos" aria-labelledby="hTrat">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="hTrat">Tratamientos con precio a la vista</h2>
+        <p>Valores particulares de referencia. Con Fonasa o Isapre pagas solo el copago de tu plan, y cualquier tratamiento largo se puede pagar en cuotas.</p>
+      </div>
+      <div class="treat">
+        <ul class="tlist" id="tlist"></ul>
+        <div class="stage" id="stage" aria-hidden="true">
+          <img class="on" data-k="brush" alt="" src="img/fa12ff0ace-960.webp" loading="lazy">
+          <img data-k="eval" alt="" src="img/2619a910a8-1280.webp" loading="lazy">
+          <img data-k="tools" alt="" src="img/401e2dddde-1280.webp" loading="lazy">
+          <img data-k="smile" alt="" src="img/90d540f2d2-1280.webp" loading="lazy" style="object-position:62% 40%">
+          <img data-k="kids" alt="" src="img/9e75e256b5-1280.webp" loading="lazy">
+          <span class="tag" id="stageTag">Evaluación y limpieza</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s say" aria-label="Cómo trabajamos">
+    <div class="wrap">
+      <p id="say">Sin dolor innecesario. Sin sorpresas en el presupuesto. Sin esperar semanas por una hora.</p>
+      <div class="after"><span><b>45 min</b>dura una evaluación completa</span><span><b>2 horas al día</b>guardadas para urgencias</span><span><b>Cuotas</b>en tratamientos largos</span></div>
+    </div>
+  </section>
+
+  <section class="s" id="equipo" aria-labelledby="hEq">
+    <div class="wrap team">
+      <div>
+        <h2 id="hEq">Tres especialistas en una sola clínica</h2>
+        <p class="muted" style="margin-top:1rem;max-width:46ch">Si tu tratamiento necesita a más de uno, se coordinan entre ellos y tú no repites exámenes.</p>
+        <ul class="pros" id="pros"></ul>
+      </div>
+      <div>
+        <div class="ph"><img loading="lazy" alt="Sillón dental junto a una ventana amplia" src="img/2619a910a8-1280.webp" width="1280" height="1917"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s urg" aria-labelledby="hUrg">
+    <div class="wrap">
+      <div><h2 id="hUrg">¿Dolor fuerte o un diente roto?</h2><p>De lunes a viernes guardamos dos horas de urgencia, a las 09:00 y a las 15:00. Pide la más próxima aquí.</p></div>
+      <a class="btn" id="urgBtn" href="#reserva">Pedir hora de urgencia</a>
+    </div>
+  </section>
+
+  <section class="s" id="visita" aria-labelledby="hVis">
+    <div class="wrap visit">
+      <div>
+        <h2 id="hVis">Estamos en pleno centro</h2>
+        <dl>
+          <dt>Dirección</dt><dd id="dir">Avenida Principal 1234, Centro</dd>
+          <dt>Horario</dt><dd class="hours">Lun a vie 09:00–19:00<br>Sábado 09:00–13:00</dd>
+          <dt>Estacionamiento</dt><dd>Gratis frente a la clínica</dd>
+        </dl>
+        <div class="ctas" style="margin-top:1.8rem"><button class="btn line" type="button" id="copiar">Copiar la dirección</button></div>
+      </div>
+      <div>
+        <details open><summary>¿Atienden niños?</summary><p>Sí, desde los 3 años. La primera visita es de adaptación: conocen la clínica, el sillón y los instrumentos, y no se cobra.</p></details>
+        <details><summary>¿Puedo cambiar mi hora?</summary><p>Sí. Cancélala aquí mismo en "Mis horas" y reserva otra, o escríbenos por WhatsApp.</p></details>
+        <details><summary>¿Qué medios de pago aceptan?</summary><p>Efectivo, débito, crédito y transferencia. Ortodoncia e implantes se pueden pagar en cuotas sin interés.</p></details>
+        <details><summary>¿Cómo cuidan mis datos?</summary><p>Solo pedimos lo necesario para agendar, no los compartimos y puedes pedir que los borremos cuando quieras, como exige la Ley 21.719.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Demo hecha por <a class="u" href="https://yupanadev.clagambinoa.cl/">YupanaDev</a>. Nombres, valores y horarios son de ejemplo.</span>
+      <a class="btn line" href="https://wa.me/56971717285?text=Hola%2C%20vi%20la%20demo%20de%20cl%C3%ADnica%20dental%20y%20quiero%20una%20web%20as%C3%AD" target="_blank" rel="noopener">Pedir una web así</a>
+    </div>
+    <p class="credits"><a href="credits.html">Créditos de las fotos</a></p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn" href="#reserva">Reservar hora</a><a class="btn line" href="https://wa.me/56971717285?text=Hola%20Marea%20Dental" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="agenda.js"></script>
+</body>
+</html>
