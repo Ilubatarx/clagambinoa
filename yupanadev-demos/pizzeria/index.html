@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Órbita Pizza Lab · Pizza de masa madre con pedidos por WhatsApp</title>
+<meta name="description" content="Elige tu pizza de masa madre, mira sus ingredientes en el holograma, quita lo que no quieras y envía tu pedido por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090d'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='5' fill='none' stroke='%235ff3ff' stroke-width='2' transform='rotate(-20 16 16)'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff9a3d'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Órbita Pizza Lab","servesCuisine":"Pizza napolitana","priceRange":"$$","acceptsReservations":false,
+ "hasMenu":{"@type":"Menu","hasMenuSection":{"@type":"MenuSection","name":"Pizzas","hasMenuItem":[
+ {"@type":"MenuItem","name":"Margarita","offers":{"@type":"Offer","price":8990,"priceCurrency":"CLP"}},
+ {"@type":"MenuItem","name":"Pepperoni","offers":{"@type":"Offer","price":9990,"priceCurrency":"CLP"}},
+ {"@type":"MenuItem","name":"Funghi","offers":{"@type":"Offer","price":10490,"priceCurrency":"CLP"}},
+ {"@type":"MenuItem","name":"Diavola","offers":{"@type":"Offer","price":10990,"priceCurrency":"CLP"}},
+ {"@type":"MenuItem","name":"Salame napolitana","offers":{"@type":"Offer","price":10490,"priceCurrency":"CLP"}},
+ {"@type":"MenuItem","name":"Burrata","offers":{"@type":"Offer","price":12990,"priceCurrency":"CLP"}}]}}}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://yupanadev.clagambinoa.cl/demos/pizzeria/">
+<meta property="og:title" content="Órbita Pizza Lab, arma tu pizza en el holograma">
+<meta property="og:description" content="Pizza de masa madre al horno de piedra. Personaliza y pide por WhatsApp.">
+<meta property="og:image" content="https://yupanadev.clagambinoa.cl/demos/pizzeria/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(fonts/jetbrains-mono-400-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/manrope-400-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/unbounded-400-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --bg: #07090d; --bg-2: #0d1118; --ink: #eef3f7; --muted: #9fb0bf; --dim: #6f8191;
+  --holo: #5ff3ff; --holo-soft: rgba(95, 243, 255, .16); --holo-line: rgba(95, 243, 255, .38);
+  --ember: #ff9a3d; --ember-deep: #e2552a;
+  --glass: rgba(12, 18, 27, .66);
+  --f-display: "Unbounded", "Manrope", sans-serif;
+  --f-text: "Manrope", system-ui, sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --bar-h: 72px;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: #2a3644 var(--bg); }
+body {
+  margin: 0; min-height: 100svh; background: var(--bg); color: var(--ink);
+  font: 400 16px/1.55 var(--f-text); -webkit-font-smoothing: antialiased; caret-color: var(--holo);
+  overflow-x: clip;
+}
+::selection { background: rgba(95, 243, 255, .28); color: #fff; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #243140; border-radius: 10px; border: 3px solid var(--bg); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--holo); outline-offset: 3px; border-radius: 10px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- top bar ---------- */
+.top {
+  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 12px max(16px, env(safe-area-inset-left)) 12px max(16px, env(safe-area-inset-right));
+  background: linear-gradient(var(--bg) 60%, rgba(7, 9, 13, 0));
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.logo svg { width: 34px; height: 34px; }
+.logo b { font: 500 17px/1 var(--f-display); letter-spacing: -.01em; }
+.logo small { display: block; font: 400 11px/1.3 var(--f-data); color: var(--muted); margin-top: 3px; }
+.status { display: flex; align-items: center; gap: 8px; font: 400 12px/1 var(--f-data); color: var(--muted); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: #48e08a; box-shadow: 0 0 0 4px rgba(72, 224, 138, .14); }
+
+/* ---------- layout ---------- */
+.app {
+  display: grid; gap: 8px 32px; padding: 0 16px calc(var(--bar-h) + 40px + env(safe-area-inset-bottom));
+  grid-template-areas: "intro" "stage" "list" "hud";
+  max-width: 1480px; margin: 0 auto;
+}
+.intro { grid-area: intro; padding-top: 4px; }
+.intro h1 { margin: 0; font: 500 clamp(26px, 7.4vw, 40px)/1.06 var(--f-display); letter-spacing: -.035em; text-wrap: balance; }
+.intro h1 em { font-style: normal; color: var(--ember); }
+.intro p { margin: 12px 0 0; color: var(--muted); max-width: 38ch; font-size: 15px; }
+
+/* ---------- stage ---------- */
+.stage-wrap { grid-area: stage; display: grid; place-items: center; min-width: 0; overflow-x: clip; }
+@media (min-width: 1100px) { .stage-wrap { overflow: visible; } }
+.stage {
+  --mx: 0; --my: 0;
+  position: relative; width: min(100%, 560px); aspect-ratio: 1 / .96; isolation: isolate;
+  touch-action: pan-y; user-select: none;
+}
+.floor {
+  position: absolute; inset: 42% -20% -6% -20%; z-index: -2;
+  background:
+    repeating-linear-gradient(90deg, rgba(95, 243, 255, .09) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(95, 243, 255, .07) 0 1px, transparent 1px 44px);
+  transform: perspective(420px) rotateX(64deg); transform-origin: 50% 0;
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 18%, #000 20%, transparent 72%);
+          mask-image: radial-gradient(ellipse 55% 60% at 50% 18%, #000 20%, transparent 72%);
+}
+.ember {
+  position: absolute; inset: 14%; z-index: -3; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 140, 50, .28), rgba(255, 110, 40, .08) 45%, transparent 70%);
+  filter: blur(18px);
+}
+.beam {
+  position: absolute; left: 50%; bottom: 7%; width: 64%; height: 46%; translate: -50% 0; z-index: -1;
+  background: linear-gradient(to top, rgba(95, 243, 255, .22), rgba(95, 243, 255, 0) 92%);
+  clip-path: polygon(38% 100%, 62% 100%, 100% 0, 0 0);
+  opacity: .55;
+}
+.pad {
+  position: absolute; left: 50%; bottom: -12%; width: 44%; aspect-ratio: 1; translate: -50% 0; z-index: -1;
+  transform: perspective(600px) rotateX(76deg);
+  border-radius: 50%; border: 1px solid var(--holo-line);
+  background: radial-gradient(ellipse at 50% 50%, rgba(95, 243, 255, .35), rgba(95, 243, 255, .05) 60%, transparent 72%);
+}
+.pad::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 1px dashed rgba(95, 243, 255, .5); animation: spin 14s linear infinite; }
+.pizza {
+  position: absolute; left: 50%; top: 45%; width: 70%; aspect-ratio: 1; z-index: 2; display: grid; place-items: center;
+  translate: calc(-50% + var(--mx) * -6px) calc(-50% + var(--my) * -6px);
+  animation: hover 6s ease-in-out infinite;
+  filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .55)) drop-shadow(0 6px 8px rgba(0, 0, 0, .4));
+}
+.pizza__tilt { width: 100%; height: 100%; display: grid; place-items: center; animation: sway 9s ease-in-out infinite; }
+.pizza__tilt img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+@keyframes sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+.scanbar {
+  position: absolute; left: 14%; right: 14%; top: 14%; height: 2px; z-index: 4; pointer-events: none; opacity: 0;
+  background: var(--holo); box-shadow: 0 0 18px 4px rgba(95, 243, 255, .55);
+  border-radius: 2px;
+}
+.flo { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  translate: calc(var(--mx) * var(--z) * 26px) calc(var(--my) * var(--z) * 20px); pointer-events: none; }
+.flo.back { z-index: 1; }
+.flo.front { z-index: 3; }
+.flo__in { width: 100%; height: 100%; }
+.flo__bob { width: 100%; height: 100%; animation: bob var(--d) ease-in-out var(--dl) infinite alternate; }
+.flo img { width: 100%; height: 100%; display: block; object-fit: contain;
+  filter: drop-shadow(0 calc(8px + var(--z) * 14px) calc(8px + var(--z) * 10px) rgba(0, 0, 0, .55)) drop-shadow(0 0 1px rgba(95, 243, 255, .4)); }
+.flo.far img { filter: blur(1.4px) brightness(.75) drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); }
+
+@keyframes bob { from { transform: translate3d(0, calc(var(--a) * -1), 0) rotate(var(--r0)); } to { transform: translate3d(0, var(--a), 0) rotate(var(--r1)); } }
+@keyframes hover { 50% { transform: translateY(-8px); } }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* ---------- selector ---------- */
+.list { grid-area: list; min-width: 0; }
+.list h2 { margin: 0 0 10px; font: 500 13px/1 var(--f-data); color: var(--muted); }
+.picker {
+  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 12px; margin: 0 -16px;
+  scrollbar-width: none; list-style: none;
+}
+.picker::-webkit-scrollbar { display: none; }
+.pick {
+  flex: 0 0 auto; scroll-snap-align: center; display: grid; grid-template-columns: 44px auto; align-items: center; gap: 10px;
+  min-height: 60px; padding: 8px 16px 8px 8px; border-radius: 16px; cursor: pointer; text-align: left;
+  background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .08);
+  transition: background .25s, border-color .25s, transform .16s var(--ease-out);
+}
+.pick:hover { background: rgba(255, 255, 255, .06); }
+.pick:active { transform: scale(.97); }
+.pick[aria-pressed="true"] { background: rgba(95, 243, 255, .09); border-color: var(--holo-line); }
+.pick img { width: 44px; height: 44px; object-fit: contain; }
+.pick b { display: block; font: 600 15px/1.2 var(--f-text); white-space: nowrap; }
+.pick span { font: 400 12px/1.3 var(--f-data); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- hologram card ---------- */
+.hud { grid-area: hud; min-width: 0; align-self: center; }
+.card {
+  position: relative; padding: 22px 20px 20px; border-radius: 22px; overflow: hidden;
+  background: var(--glass); border: 1px solid var(--holo-line);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+}
+.card::before { /* scan lines */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(95, 243, 255, .035) 3px 4px);
+}
+.card::after { /* travelling scan band */
+  content: ""; position: absolute; left: 0; right: 0; top: -30%; height: 30%; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(95, 243, 255, .07), transparent);
+  animation: sweep 5.5s linear infinite;
+}
+@keyframes sweep { to { transform: translateY(440%); } }
+.corner { position: absolute; width: 14px; height: 14px; border: 2px solid var(--holo); opacity: .8; }
+.corner.tl { top: 8px; left: 8px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
+.corner.tr { top: 8px; right: 8px; border-left: 0; border-bottom: 0; border-radius: 0 6px 0 0; }
+.corner.bl { bottom: 8px; left: 8px; border-right: 0; border-top: 0; border-radius: 0 0 0 6px; }
+.corner.br { bottom: 8px; right: 8px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
+.hud h2 { margin: 0; font: 500 clamp(24px, 6vw, 32px)/1.08 var(--f-display); letter-spacing: -.03em; }
+.meta { margin: 8px 0 0; font: 400 12px/1.4 var(--f-data); color: var(--holo); letter-spacing: .02em; }
+.desc { margin: 10px 0 0; color: var(--muted); font-size: 15px; max-width: 44ch; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0 6px; border-top: 1px solid rgba(95, 243, 255, .18); border-bottom: 1px solid rgba(95, 243, 255, .18); }
+.stat { padding: 12px 0; }
+.stat + .stat { padding-left: 12px; border-left: 1px solid rgba(95, 243, 255, .14); }
+.stat dt { font: 400 11px/1 var(--f-data); color: var(--dim); }
+.stat dd { margin: 6px 0 0; font: 500 18px/1 var(--f-data); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.stat dd small { font-size: 12px; color: var(--muted); margin-left: 2px; }
+.ings-h { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 4px; }
+.ings-h h3 { margin: 0; font: 600 14px/1 var(--f-text); }
+.ings-h span { font: 400 12px/1 var(--f-data); color: var(--dim); }
+.ings { list-style: none; margin: 0; padding: 0; }
+.ing {
+  width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 44px; align-items: center; gap: 12px;
+  min-height: 52px; padding: 6px 2px; background: none; border: 0; border-bottom: 1px dashed rgba(95, 243, 255, .14);
+  cursor: pointer; text-align: left;
+}
+.ing img.ic { width: 32px; height: 32px; object-fit: contain; transition: opacity .3s, filter .3s; }
+.ing .nm { font-weight: 500; transition: color .3s; }
+.ing .kc { font: 400 12px/1 var(--f-data); color: var(--dim); font-variant-numeric: tabular-nums; }
+.sw { position: relative; width: 44px; height: 26px; border-radius: 26px; background: #1d2733; border: 1px solid #2d3b4a; transition: background .25s, border-color .25s; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #8c9aa8; transition: transform .3s var(--ease-out), background .25s; }
+.ing[aria-checked="true"] .sw { background: rgba(95, 243, 255, .22); border-color: var(--holo); }
+.ing[aria-checked="true"] .sw::after { transform: translateX(18px); background: var(--holo); }
+.ing[aria-checked="false"] .nm { color: var(--dim); text-decoration: line-through; text-decoration-color: rgba(159, 176, 191, .5); }
+.ing[aria-checked="false"] img.ic { opacity: .35; filter: grayscale(1); }
+.ing:hover .sw { border-color: var(--holo); }
+.fixed { margin: 10px 0 0; font: 400 12px/1.5 var(--f-data); color: var(--dim); }
+.add {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+  margin-top: 18px; min-height: 56px; padding: 0 20px; border: 0; border-radius: 16px; cursor: pointer;
+  background: linear-gradient(180deg, #ffad55, var(--ember) 55%, #f07f2b); color: #1a0d03;
+  font: 700 16px/1 var(--f-text); box-shadow: 0 14px 28px -12px rgba(255, 140, 50, .7), inset 0 1px 0 rgba(255, 255, 255, .4);
+  transition: transform .16s var(--ease-out), box-shadow .25s;
+}
+.add:hover { box-shadow: 0 18px 34px -12px rgba(255, 140, 50, .85), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.add:active { transform: scale(.97); }
+.add span:last-child { font: 500 15px/1 var(--f-data); font-variant-numeric: tabular-nums; }
+
+/* ---------- floating cart ---------- */
+.cart {
+  position: fixed; z-index: 40; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); translate: -50% 0;
+  width: min(560px, calc(100% - 24px)); border-radius: 22px;
+  background: rgba(13, 19, 28, .82); border: 1px solid rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .8);
+}
+.cart__bar { display: flex; align-items: center; gap: 12px; min-height: var(--bar-h); padding: 8px 8px 8px 16px; }
+.bag { position: relative; flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: rgba(95, 243, 255, .1); color: var(--holo); }
+.bag svg { width: 22px; height: 22px; }
+.bag b { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--ember); color: #1a0d03; font: 700 11px/20px var(--f-data); text-align: center; }
+.bag b:empty { display: none; }
+.cart__sum { flex: 1; min-width: 0; }
+.cart__sum strong { display: block; font: 600 15px/1.2 var(--f-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart__sum span { font: 400 13px/1.3 var(--f-data); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cart__toggle {
+  flex: 0 0 auto; min-height: 52px; padding: 0 18px; border-radius: 15px; border: 1px solid var(--holo-line);
+  background: rgba(95, 243, 255, .1); cursor: pointer; font-weight: 600; transition: background .2s, transform .16s var(--ease-out);
+}
+.cart__toggle:hover { background: rgba(95, 243, 255, .18); }
+.cart__toggle:active { transform: scale(.97); }
+.cart__toggle:disabled { opacity: .45; cursor: default; }
+.cart__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-out); }
+.cart.open .cart__panel { grid-template-rows: 1fr; }
+.cart__inner { overflow: hidden; }
+.cart__list { list-style: none; margin: 0; padding: 4px 16px 0; max-height: 46svh; overflow: auto; }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.line b { display: block; font-weight: 600; }
+.line small { display: block; color: var(--muted); font-size: 13px; }
+.qty { display: flex; align-items: center; gap: 6px; font: 500 14px/1 var(--f-data); }
+.qty button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); cursor: pointer; font: 500 18px/1 var(--f-text); }
+.qty button:hover { border-color: var(--holo); }
+.line .pr { font: 500 14px/1 var(--f-data); min-width: 74px; text-align: right; font-variant-numeric: tabular-nums; }
+.cart__foot { display: flex; align-items: center; gap: 12px; padding: 14px 16px 16px; }
+.cart__foot p { margin: 0; flex: 1; font: 400 13px/1.4 var(--f-text); color: var(--muted); }
+.wa {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border-radius: 15px; text-decoration: none;
+  background: #25d366; color: #04210f; font-weight: 700; transition: transform .16s var(--ease-out), filter .2s;
+}
+.wa:hover { filter: brightness(1.08); }
+.wa:active { transform: scale(.97); }
+.wa svg { width: 20px; height: 20px; }
+
+.foot { padding: 32px 16px calc(var(--bar-h) + 48px); text-align: center; color: var(--dim); font: 400 12px/1.6 var(--f-data); }
+.foot a { color: var(--muted); text-underline-offset: 3px; }
+
+/* ---------- tablet & desktop ---------- */
+@media (min-width: 720px) {
+  .app { padding-inline: 32px; grid-template-columns: 1fr 1fr; grid-template-areas: "intro intro" "stage stage" "list hud"; }
+  .picker { flex-direction: column; overflow: visible; margin: 0; padding: 0; }
+  .pick { min-height: 64px; }
+}
+@media (min-width: 1100px) {
+  .top { padding-inline: 40px; }
+  .app {
+    min-height: calc(100svh - 64px); padding: 0 40px 120px; align-items: center;
+    grid-template-columns: 260px minmax(0, 1fr) 380px; grid-template-rows: auto 1fr;
+    grid-template-areas: "intro stage hud" "list stage hud";
+  }
+  .intro { align-self: end; }
+  .list { align-self: start; padding-top: 20px; }
+  .stage { width: min(100%, 72svh, 640px); }
+  .hud .card::before { }
+  .hud { position: relative; }
+  .hud::before { /* connector from stage to the card */
+    content: ""; position: absolute; right: 100%; top: 50%; width: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--holo));
+  }
+  .hud::after { content: ""; position: absolute; right: calc(100% + 40px); top: calc(50% - 3px); width: 7px; height: 7px; border-radius: 50%; background: var(--holo); box-shadow: 0 0 10px var(--holo); }
+  .cart { left: auto; right: 40px; translate: none; width: 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pizza, .pizza__tilt, .flo__bob, .pad::after, .card::after { animation: none !important; }
+}
+
+html{overflow-x:hidden}@supports(overflow:clip){html{overflow-x:clip}}
+
+/* Pulido dic 2026: aire en la portada, datos legibles, carrito sin tapar la ficha en el teléfono */
+:root{--dim:#8a9bab}
+.logo{min-height:44px}.logo small{font-size:12px}
+.status.off i{background:var(--ember);box-shadow:0 0 0 4px rgba(255,154,61,.14)}
+.stat dt{font-size:12px}
+.cart__toggle:disabled{opacity:1;color:var(--muted);border-color:rgba(255,255,255,.14);background:transparent}
+.foot a{display:inline-block;padding:6px 0}
+.intro h1{overflow-wrap:break-word}
+@media (max-width:719px),(max-height:820px){.cart:has(.cart__toggle:disabled){visibility:hidden}}
+@media (min-width:1100px){
+  .app{grid-template-columns:300px minmax(0,1fr) 380px;padding-top:12px}
+  .intro h1{font-size:clamp(34px,3.2vw,50px);line-height:1.02}
+  .stage{width:min(108%,78svh,760px);margin-inline:-4%}
+  .hud::before,.hud::after{display:none}
+  .picker{gap:6px}.pick{min-height:56px;padding-block:5px}
+  .list{padding-top:14px}
+}
+</style>
+</head>
+<body>
+<!-- the ingredient and pizza art: one sprite, drawn here, used everywhere -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Órbita Pizza Lab, inicio">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="8" fill="#ff9a3d"/><circle cx="14.5" cy="14.5" r="2" fill="#ffd9a8"/><ellipse cx="17" cy="17" rx="15" ry="6" fill="none" stroke="#5ff3ff" stroke-width="1.6" transform="rotate(-22 17 17)"/><circle cx="30" cy="12" r="2" fill="#5ff3ff"/></svg>
+    <span><b>Órbita</b><small>pizza lab</small></span>
+  </a>
+  <p class="status" id="status" data-assumed><i aria-hidden="true"></i><span>Todos los días · 18:30 a 23:30</span></p>
+</header>
+
+<main class="app" id="top">
+  <div class="intro">
+    <h1>Mira tu pizza <em>armarse</em> en el aire</h1>
+    <p>Masa madre de 48 horas al horno de piedra. Elige, quita lo que no quieras y pide por WhatsApp.</p>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage" role="img" aria-label="Foto de la pizza seleccionada con sus ingredientes flotando alrededor">
+      <div class="ember" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="pad" aria-hidden="true"></div>
+      <div class="pizza" id="pizza"><div class="pizza__tilt" id="pizzaTilt"></div></div>
+      <div class="scanbar" id="scanbar" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <nav class="list" aria-labelledby="list-h">
+    <h2 id="list-h">Carta · 6 pizzas de 32 cm</h2>
+    <div class="picker" id="picker"></div>
+  </nav>
+
+  <section class="hud" aria-labelledby="hud-name">
+    <div class="card" id="card">
+      <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+      <h2 id="hud-name">Margarita</h2>
+      <p class="meta" id="hud-meta">Masa madre 48 h · Ø 32 cm · 8 trozos</p>
+      <p class="desc" id="hud-desc"></p>
+      <dl class="stats">
+        <div class="stat"><dt>Precio</dt><dd id="st-price">$0</dd></div>
+        <div class="stat"><dt>Energía</dt><dd><span id="st-kcal">0</span><small>kcal</small></dd></div>
+        <div class="stat"><dt>Horno</dt><dd><span id="st-time">90</span><small>s</small></dd></div>
+      </dl>
+      <div class="ings-h"><h3>Ingredientes</h3><span id="ing-count">4 de 4</span></div>
+      <ul class="ings" id="ings"></ul>
+      <p class="fixed">Siempre: masa madre, salsa de tomate San Marzano y aceite de oliva.</p>
+      <button class="add" id="add" type="button"><span>Agregar al pedido</span><span id="add-price">$0</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  Demo interactiva hecha por <a href="https://yupanadev.clagambinoa.cl/">YupanaDev</a> · <a href="https://wa.me/56971717285?text=Hola%2C%20vi%20la%20demo%20de%20pizzer%C3%ADa%20y%20quiero%20una%20web%20as%C3%AD" target="_blank" rel="noopener">Pedir una web así</a> · Precios y calorías referenciales · Fotografías de Wikimedia Commons, recortadas para la demo (<a href="creditos.html">créditos</a>)
+</footer>
+
+<aside class="cart" id="cart" aria-label="Tu pedido">
+  <div class="cart__panel" id="cart-panel">
+    <div class="cart__inner">
+      <ul class="cart__list" id="cart-list"></ul>
+      <div class="cart__foot">
+        <p>Te confirmamos total y hora de entrega por WhatsApp.</p>
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar pedido</a>
+      </div>
+    </div>
+  </div>
+  <div class="cart__bar">
+    <span class="bag" id="bag"><svg aria-hidden="true"><use href="#i-bag"/></svg><b id="cart-count"></b></span>
+    <div class="cart__sum"><strong id="cart-title">Tu pedido está vacío</strong><span id="cart-total">Elige una pizza arriba</span></div>
+    <button class="cart__toggle" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-panel" disabled>Ver pedido</button>
+  </div>
+</aside>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<script>
+(() => {
+const WA = '56971717285'; // demo destination (YupanaDev); the client swaps in their own number
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s) => document.querySelector(s);
+const clp = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+
+const ING = {
+  mozz:    { n: 'Mozzarella fior di latte', k: 180, s: 64 },
+  tomato:  { n: 'Tomate maduro',            k: 15,  s: 58 },
+  basil:   { n: 'Albahaca fresca',          k: 2,   s: 50 },
+  pep:     { n: 'Pepperoni',                k: 210, s: 52 },
+  salame:  { n: 'Salame napolitano',        k: 200, s: 52, img: 'pep' },
+  onion:   { n: 'Cebolla morada',           k: 20,  s: 62 },
+  mush:    { n: 'Champiñón',                k: 25,  s: 60 },
+  olive:   { n: 'Aceituna verde',           k: 45,  s: 40 },
+  burrata: { n: 'Burrata entera',           k: 260, s: 84 },
+};
+const PIZZAS = [
+  { id: 'margarita', n: 'Margarita',          p: 8990,  k: 620, t: 90, ings: ['mozz', 'tomato', 'basil'],          d: 'La napolitana de siempre: fior di latte, tomate y albahaca recién cortada.' },
+  { id: 'pepperoni', n: 'Pepperoni',          p: 9990,  k: 640, t: 95, ings: ['mozz', 'pep'],                       d: 'Pepperoni que se dora en el borde sobre harta mozzarella.' },
+  { id: 'funghi',    n: 'Funghi',             p: 10490, k: 600, t: 95, ings: ['mozz', 'mush', 'olive'],              d: 'Champiñón laminado sobre mozzarella, con aceitunas para el que quiera.' },
+  { id: 'diavola',   n: 'Diavola',            p: 10990, k: 630, t: 95, ings: ['mozz', 'pep', 'onion', 'tomato'],     d: 'Pepperoni, jalapeño, cebolla morada y tomate. Pica, y harto.' },
+  { id: 'salame',    n: 'Salame napolitana',  p: 10490, k: 610, t: 90, ings: ['mozz', 'salame', 'basil'],            d: 'Salame napolitano sobre salsa San Marzano y borde con manchas de leña.' },
+  { id: 'burrata',   n: 'Burrata',            p: 12990, k: 560, t: 85, ings: ['burrata', 'tomato', 'basil'],         d: 'Se hornea con tomate y se termina con burrata entera y albahaca.' },
+];
+const pzImg = (p, cls = '') => `<img class="${cls}" src="img/pz-${p.id}.webp" alt="" decoding="async">`;
+const ingSrc = (id) => `img/i-${ING[id].img || id}.webp`;
+
+/* seeded random, so each pizza always looks the same */
+const rng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7);
+
+/* ---------- state ---------- */
+let cur = 0, removed = new Set(), cart = [];
+try { cart = JSON.parse(sessionStorage.getItem('orbita-cart') || '[]'); } catch {}
+const stage = $('#stage'), tilt = $('#pizzaTilt'), live = $('#live');
+
+/* ---------- picker ---------- */
+const picker = $('#picker');
+PIZZAS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pick'; b.dataset.i = i;
+  b.setAttribute('aria-pressed', i === 0);
+  b.innerHTML = pzImg(p) + `<span><b>${p.n}</b><span>${clp(p.p)}</span></span>`;
+  b.addEventListener('click', () => select(i, true));
+  picker.appendChild(b);
+});
+picker.addEventListener('keydown', (e) => {
+  if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return;
+  e.preventDefault();
+  const n = (cur + (/Right|Down/.test(e.key) ? 1 : -1) + PIZZAS.length) % PIZZAS.length;
+  select(n, true); picker.children[n].focus();
+});
+
+/* ---------- floating ingredients ---------- */
+function floatersFor(p) {
+  const narrow = innerWidth < 720;
+  const list = [];
+  p.ings.forEach((id) => { const n = id === 'burrata' ? 2 : narrow ? 2 : 3; for (let k = 0; k < n; k++) list.push(id); });
+  const r = rng(hash(p.id + 'f'));
+  // shuffle so the same kind does not sit side by side
+  for (let i = list.length - 1; i > 0; i--) { const j = (r() * (i + 1)) | 0; [list[i], list[j]] = [list[j], list[i]]; }
+  const N = list.length, off = r() * 6.283;
+  return list.map((id, i) => {
+    const a = off + i * (6.283 / N) + (r() - .5) * .35;
+    const z = r();
+    const rad = .40 + r() * .07;
+    const base = ING[id].s * 1.25;
+    return { id, x: 50 + Math.cos(a) * rad * 100, y: 46 + Math.sin(a) * rad * 92, z,
+      s: base * (.7 + z * .55) * (narrow ? .78 : 1), d: 3.2 + r() * 3, dl: -r() * 4, amp: 6 + z * 10,
+      r0: ((r() - .5) * 30) | 0, r1: ((r() - .5) * 30) | 0 };
+  });
+}
+function makeFloater(f) {
+  const el = document.createElement('div');
+  el.className = 'flo ' + (f.z > .58 ? 'front' : 'back') + (f.z < .22 ? ' far' : '');
+  el.dataset.ing = f.id;
+  el.style.cssText = `left:${f.x}%;top:${f.y}%;--s:${f.s.toFixed(0)}px;--z:${(f.z * 2 - .4).toFixed(2)};--d:${f.d.toFixed(2)}s;--dl:${f.dl.toFixed(2)}s;--a:${f.amp.toFixed(0)}px;--r0:${f.r0}deg;--r1:${f.r1}deg`;
+  el.innerHTML = `<div class="flo__in"><div class="flo__bob"><img src="${ingSrc(f.id)}" alt="" decoding="async"></div></div>`;
+  el.__f = f;
+  return el;
+}
+function materialize(el, i) {
+  const f = el.__f, inn = el.firstChild;
+  if (reduce) { inn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: 'backwards', delay: i * 20 }); return; }
+  const dx = (50 - f.x) * stage.clientWidth / 100, dy = (46 - f.y) * stage.clientHeight / 100;
+  inn.animate([
+    { transform: `translate(${dx * .7}px, ${dy * .7}px) scale(.2)`, opacity: 0, filter: 'blur(10px) brightness(2.2) hue-rotate(140deg)' },
+    { opacity: 1, offset: .55, filter: 'blur(2px) brightness(1.5) hue-rotate(40deg)' },
+    { transform: 'none', opacity: 1, filter: 'none' }
+  ], { duration: 760, delay: 140 + i * 45, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+}
+function dissolve(el, i) {
+  const f = el.__f, inn = el.firstChild;
+  const ang = Math.atan2(f.y - 46, f.x - 50);
+  const a = inn.animate([
+    { transform: 'none', opacity: 1, filter: 'none' },
+    { transform: `translate(${Math.cos(ang) * 70}px, ${Math.sin(ang) * 70}px) scale(.35) rotate(40deg)`, opacity: 0, filter: 'blur(8px) brightness(2) hue-rotate(140deg)' }
+  ], { duration: reduce ? 150 : 420, delay: reduce ? 0 : i * 18, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+  a.onfinish = () => el.remove();
+}
+
+/* ---------- select a pizza ---------- */
+function select(i, user) {
+  if (user && i === cur && tilt.firstChild) return;
+  cur = i; removed = new Set();
+  const p = PIZZAS[i];
+  [...picker.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  if (user) picker.children[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+
+  stage.querySelectorAll('.flo').forEach(dissolve);
+  const swap = () => {
+    tilt.innerHTML = pzImg(p);
+    if (!reduce) {
+      tilt.animate([{ clipPath: 'inset(0 0 100% 0)', filter: 'brightness(2.4) saturate(.2) hue-rotate(150deg) blur(4px)' }, { clipPath: 'inset(0 0 0 0)', filter: 'none' }], { duration: 720, easing: 'cubic-bezier(.16,1,.3,1)' });
+      const sb = $('#scanbar');
+      sb.animate([{ top: '14%', opacity: 1 }, { top: '78%', opacity: 1 }, { top: '80%', opacity: 0 }], { duration: 720, easing: 'cubic-bezier(.16,1,.3,1)' });
+    }
+    floatersFor(p).forEach((f, k) => { const el = makeFloater(f); stage.appendChild(el); materialize(el, k); });
+  };
+  if (tilt.firstChild && !reduce) {
+    tilt.animate([{ opacity: 1, filter: 'none' }, { opacity: 0, filter: 'brightness(2.4) hue-rotate(150deg) blur(6px)' }], { duration: 240, easing: 'ease-in' }).onfinish = swap;
+  } else swap();
+  renderHud(true);
+  if (user) live.textContent = `${p.n}, ${clp(p.p)}`;
+}
+
+/* ---------- hologram card ---------- */
+const prev = { price: 0, kcal: 0 };
+function tween(el, from, to, fmt) {
+  if (reduce || from === to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / 520), e = 1 - Math.pow(1 - k, 4); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function kcalNow(p) { return p.k + p.ings.filter((id) => !removed.has(id)).reduce((a, id) => a + ING[id].k, 0); }
+function renderHud(full) {
+  const p = PIZZAS[cur];
+  if (full) {
+    $('#hud-name').textContent = p.n;
+    $('#hud-desc').textContent = p.d;
+    $('#st-time').textContent = p.t;
+    const ul = $('#ings'); ul.innerHTML = '';
+    p.ings.forEach((id) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<button class="ing" type="button" role="switch" aria-checked="true" data-ing="${id}"><img class="ic" src="${ingSrc(id)}" alt=""><span class="nm">${ING[id].n}</span><span class="kc">${ING[id].k} kcal</span><span class="sw" aria-hidden="true"></span></button>`;
+      li.firstChild.addEventListener('click', () => toggle(id));
+      ul.appendChild(li);
+    });
+    if (!reduce) $('#card').animate([{ opacity: .3, transform: 'translateY(10px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
+  const kc = kcalNow(p);
+  tween($('#st-price'), prev.price, p.p, clp); prev.price = p.p;
+  tween($('#st-kcal'), prev.kcal, kc, (v) => Math.round(v)); prev.kcal = kc;
+  $('#add-price').textContent = clp(p.p);
+  const on = p.ings.length - removed.size;
+  $('#ing-count').textContent = `${on} de ${p.ings.length}`;
+  $('#hud-meta').textContent = removed.size ? `Sin ${[...removed].map((id) => ING[id].n.toLowerCase()).join(', ')}` : 'Masa madre 48 h · Ø 32 cm · 8 trozos';
+}
+
+/* ---------- personalise ---------- */
+function toggle(id) {
+  const p = PIZZAS[cur];
+  const off = !removed.has(id);
+  off ? removed.add(id) : removed.delete(id);
+  document.querySelector(`.ing[data-ing="${id}"]`).setAttribute('aria-checked', !off);
+  if (off) stage.querySelectorAll(`.flo[data-ing="${id}"]`).forEach(dissolve);
+  else floatersFor(p).filter((f) => f.id === id).forEach((f, k) => { const el = makeFloater(f); stage.appendChild(el); materialize(el, k); });
+  renderHud(false);
+  live.textContent = `${ING[id].n} ${off ? 'quitado' : 'agregado'}`;
+}
+
+/* ---------- parallax ---------- */
+if (!reduce && matchMedia('(pointer: fine)').matches) {
+  let raf = 0;
+  addEventListener('pointermove', (e) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const b = stage.getBoundingClientRect();
+      stage.style.setProperty('--mx', Math.max(-1, Math.min(1, (e.clientX - b.left - b.width / 2) / (b.width / 2))).toFixed(3));
+      stage.style.setProperty('--my', Math.max(-1, Math.min(1, (e.clientY - b.top - b.height / 2) / (b.height / 2))).toFixed(3));
+    });
+  });
+}
+
+/* ---------- cart ---------- */
+const cartEl = $('#cart'), toggleBtn = $('#cart-toggle');
+const save = () => { try { sessionStorage.setItem('orbita-cart', JSON.stringify(cart)); } catch {} };
+function renderCart() {
+  const n = cart.reduce((a, it) => a + it.q, 0), t = cart.reduce((a, it) => a + it.q * it.p, 0);
+  $('#cart-count').textContent = n || '';
+  $('#cart-title').textContent = n ? `${n} ${n === 1 ? 'pizza' : 'pizzas'} en tu pedido` : 'Tu pedido está vacío';
+  $('#cart-total').textContent = n ? `Total ${clp(t)}` : 'Elige una pizza arriba';
+  toggleBtn.disabled = !n;
+  if (!n) setOpen(false);
+  const ul = $('#cart-list'); ul.innerHTML = '';
+  cart.forEach((it, i) => {
+    const li = document.createElement('li'); li.className = 'line';
+    li.innerHTML = `<span><b></b><small></small></span><span class="qty"><button type="button" aria-label="Quitar una">−</button><span></span><button type="button" aria-label="Sumar una">+</button></span><span class="pr"></span>`;
+    li.querySelector('b').textContent = it.n;
+    li.querySelector('small').textContent = it.x.length ? 'Sin ' + it.x.join(', ') : 'Como viene';
+    li.querySelector('.qty span').textContent = it.q;
+    li.querySelector('.pr').textContent = clp(it.q * it.p);
+    const [m, pl] = li.querySelectorAll('button');
+    m.onclick = () => { it.q--; if (it.q < 1) cart.splice(i, 1); save(); renderCart(); };
+    pl.onclick = () => { it.q++; save(); renderCart(); };
+    ul.appendChild(li);
+  });
+  const msg = ['Hola Órbita, quiero pedir:', ...cart.map((it) => `• ${it.q} x ${it.n}${it.x.length ? ' (sin ' + it.x.join(', ') + ')' : ''}: ${clp(it.q * it.p)}`), `Total: ${clp(t)}`].join('\n');
+  $('#wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+function setOpen(o) { cartEl.classList.toggle('open', o); toggleBtn.setAttribute('aria-expanded', o); toggleBtn.textContent = o ? 'Cerrar' : 'Ver pedido'; }
+toggleBtn.addEventListener('click', () => setOpen(!cartEl.classList.contains('open')));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && cartEl.classList.contains('open')) { setOpen(false); toggleBtn.focus(); } });
+
+$('#add').addEventListener('click', () => {
+  const p = PIZZAS[cur];
+  const x = p.ings.filter((id) => removed.has(id)).map((id) => ING[id].n.toLowerCase());
+  const key = p.id + '|' + x.join(',');
+  const it = cart.find((c) => c.key === key);
+  it ? it.q++ : cart.push({ key, n: p.n, p: p.p, x, q: 1 });
+  save(); renderCart(); flyToCart();
+  live.textContent = `${p.n} agregada. ${cart.reduce((a, c) => a + c.q, 0)} en tu pedido.`;
+});
+function flyToCart() {
+  const bag = $('#bag');
+  if (reduce) return;
+  const from = $('#pizza').getBoundingClientRect(), to = bag.getBoundingClientRect();
+  const ghost = document.createElement('div');
+  ghost.innerHTML = pzImg(PIZZAS[cur]);
+  Object.assign(ghost.style, { position: 'fixed', left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px', zIndex: 60, pointerEvents: 'none' });
+  ghost.firstChild.style.cssText = 'width:100%;height:100%;object-fit:contain';
+  document.body.appendChild(ghost);
+  const dx = to.left + to.width / 2 - (from.left + from.width / 2), dy = to.top + to.height / 2 - (from.top + from.height / 2);
+  const sc = to.width / from.width;
+  ghost.animate([
+    { transform: 'translate(0,0) scale(1)', opacity: .9 },
+    { transform: `translate(${dx * .5}px, ${dy * .5 - 80}px) scale(${(1 + sc) / 2})`, opacity: .9, offset: .5 },
+    { transform: `translate(${dx}px, ${dy}px) scale(${sc})`, opacity: 0 }
+  ], { duration: 700, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => {
+    ghost.remove();
+    bag.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'cubic-bezier(.16,1,.3,1)' });
+  };
+}
+
+/* ---------- open now ---------- */
+function openNow() {
+  const d = new Date(), m = d.getHours() * 60 + d.getMinutes(), on = m >= 1110 && m < 1410;
+  $('#status').classList.toggle('off', !on);
+  $('#status span').textContent = on ? 'Abierto · hasta las 23:30' : m < 1110 ? 'Abre hoy a las 18:30' : 'Abre mañana a las 18:30';
+}
+openNow(); setInterval(openNow, 60000);
+
+select(0, false);
+renderCart();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const was = innerWidth < 720; if (was !== (stage.dataset.narrow === '1')) { stage.dataset.narrow = was ? '1' : '0'; stage.querySelectorAll('.flo').forEach((e) => e.remove()); floatersFor(PIZZAS[cur]).filter((f) => !removed.has(f.id)).forEach((f) => stage.appendChild(makeFloater(f))); } }, 200); });
+stage.dataset.narrow = innerWidth < 720 ? '1' : '0';
+})();
+</script>
+</body>
+</html>
