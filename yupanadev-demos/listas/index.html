@@ -684,6 +684,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
       </div>
       <form class="form" id="rev-form" novalidate>
         <h3>Pide tu revisión</h3>
+        <noscript><style>#rev-form .field, #rev-form [type=submit], #copy { display: none }</style><p><a href="https://wa.me/56971717285?text=Hola%2C%20quiero%20la%20revisi%C3%B3n%20digital%20gratis.">Escríbenos por WhatsApp</a> con tu nombre, tu negocio y lo que quieres resolver.</p></noscript>
         <div class="field"><label for="f-name">Tu nombre</label><input id="f-name" name="nombre" autocomplete="name" maxlength="80" aria-describedby="f-name-err" required><span class="err" id="f-name-err" hidden>Escribe tu nombre.</span></div>
         <div class="field"><label for="f-biz">Tu negocio y ciudad</label><input id="f-biz" name="negocio" placeholder="Ej: Cabañas Los Aromos, Algarrobo" maxlength="120" aria-describedby="f-biz-err" required><span class="err" id="f-biz-err" hidden>Cuéntanos tu negocio y ciudad.</span></div>
         <div class="field"><label for="f-need">¿Qué te gustaría resolver?</label><textarea id="f-need" name="necesidad" maxlength="500" aria-describedby="f-need-err" required></textarea><span class="err" id="f-need-err" hidden>Cuéntanos qué quieres resolver.</span></div>
@@ -783,14 +784,24 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
   const WA = 'https://wa.me/56971717285?text=';
   const fields = ['f-name', 'f-biz', 'f-need'].map((id) => ({ el: $(id), err: $(id + '-err') }));
   fields.forEach((f) => f.el.addEventListener('input', () => { if (f.el.value.trim()) { f.err.hidden = true; f.el.removeAttribute('aria-invalid'); } }));
+  const message = () => {
+    const [n, b, need] = fields.map((f) => f.el.value.trim());
+    return WA + encodeURIComponent('Hola, soy ' + n + ' de ' + b + '. Quiero la revisión digital gratis. Me gustaría resolver: ' + need);
+  };
+  /* Si corrige un dato después de armar el mensaje, el enlace se pone al día */
+  $('rev-form').addEventListener('input', () => {
+    const link = $('f-open');
+    if (link.hidden) return;
+    if (fields.every((f) => f.el.value.trim())) { link.href = message(); return; }
+    link.hidden = true; $('f-status').textContent = '';
+  });
   $('rev-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const bad = fields.filter((f) => !f.el.value.trim());
     fields.forEach((f) => { const b = bad.includes(f); f.err.hidden = !b; b ? f.el.setAttribute('aria-invalid', 'true') : f.el.removeAttribute('aria-invalid'); });
     if (bad.length) { $('f-status').textContent = bad.length === 1 ? 'Revisa 1 campo.' : 'Revisa ' + bad.length + ' campos.'; bad[0].el.focus(); return; }
-    const [n, b, need] = fields.map((f) => f.el.value.trim());
     const link = $('f-open');
-    link.href = WA + encodeURIComponent('Hola, soy ' + n + ' de ' + b + '. Quiero la revisión digital gratis. Me gustaría resolver: ' + need);
+    link.href = message();
     link.hidden = false;
     $('f-status').textContent = 'Listo. Tu mensaje está armado: ábrelo en WhatsApp para enviarlo.';
     link.focus();
