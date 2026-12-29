@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ventisca Clima: aire acondicionado instalado en tu casa</title>
+<meta name="description" content="Instalamos, mantenemos y reparamos equipos split. Calcula los BTU de tu pieza, mira el precio estimado y agenda la visita técnica por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ventisca Clima: aire acondicionado instalado en tu casa">
+<meta property="og:description" content="Calcula qué equipo necesitas y agenda la visita técnica por WhatsApp.">
+<meta property="og:image" content="https://yupanadev.clagambinoa.cl/demos/climatizacion/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efe9e0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/host.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salta" href="#cotizador">Saltar al cotizador</a>
+<header class="nav">
+  <a class="marca" href="#inicio">Ventisca Clima</a>
+  <nav aria-label="Principal"><a href="#cotizador">Cotizador</a><a href="#servicios">Servicios</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="btn" href="#visita">Agendar visita</a>
+</header>
+<main>
+  <section class="portada" id="inicio" aria-labelledby="titulo">
+    <div class="pieza" id="pieza">
+      <picture><source media="(max-width:760px) and (orientation:portrait)" srcset="img/calor-alto.webp" width="880" height="1520"><img id="calor" src="img/calor.webp" width="1920" height="1080" fetchpriority="high" alt="Pieza con el sol de la tarde en el muro y un equipo de aire acondicionado sobre un diván"></picture>
+      <picture class="frio" aria-hidden="true"><source media="(max-width:760px) and (orientation:portrait)" srcset="img/frio-alto.webp" width="880" height="1520"><img src="img/frio.webp" width="1920" height="1080" alt=""></picture>
+      <canvas id="cintas" aria-hidden="true"></canvas>
+      <div class="grados"><output id="grados" aria-live="off">22°</output>
+        <div class="control" id="control" role="group" aria-label="Temperatura de la pieza" hidden><button type="button" data-t="-1" aria-label="Bajar un grado">−</button><button type="button" data-t="1" aria-label="Subir un grado">+</button></div></div>
+    </div>
+    <div class="pie">
+      <h1 id="titulo">Aire acondicionado instalado en tu casa</h1>
+      <div><p>Instalamos, mantenemos y reparamos equipos split. Instalación desde $119.990, con garantía por escrito.</p>
+      <div class="acciones"><a class="btn" href="#visita">Agendar visita</a><a class="btn linea" href="#cotizador">Calcular mi equipo</a></div></div>
+    </div>
+  </section>
+
+  <section class="cotiza" id="cotizador" aria-labelledby="cot-t">
+    <h2 id="cot-t">¿Qué equipo necesita tu pieza?</h2>
+    <div class="plano"><svg id="plano" viewBox="-300 -250 600 500" role="img" aria-label="Dibujo a escala de la pieza"></svg></div>
+    <form class="datos" id="calc">
+      <label class="metros" for="m2">Tamaño <output id="m2-n" for="m2">16 m²</output></label>
+      <input id="m2" type="range" min="6" max="60" value="16">
+      <fieldset><legend>Ambiente</legend><div class="ops"><label><input type="radio" name="amb" value="dormitorio" checked><span>Dormitorio</span></label><label><input type="radio" name="amb" value="living"><span>Living</span></label><label><input type="radio" name="amb" value="oficina"><span>Oficina</span></label><label><input type="radio" name="amb" value="local"><span>Local</span></label></div></fieldset>
+      <fieldset><legend>Sol de tarde</legend><div class="ops"><label><input type="radio" name="sol" value="no" checked><span>No le llega</span></label><label><input type="radio" name="sol" value="si"><span>Le llega</span></label></div></fieldset>
+      <fieldset><legend>Personas</legend><div class="ops"><label><input type="radio" name="per" value="1"><span>1</span></label><label><input type="radio" name="per" value="2" checked><span>2</span></label><label><input type="radio" name="per" value="3"><span>3</span></label><label><input type="radio" name="per" value="4"><span>4</span></label><label><input type="radio" name="per" value="6"><span>5 o más</span></label></div></fieldset>
+    </form>
+    <div class="resultado" aria-live="polite">
+      <p class="btu"><b id="r-btu">12.000</b> BTU</p>
+      <dl><div><dt>Equipo inverter</dt><dd id="r-eq">$339.990</dd></div><div><dt>Instalación</dt><dd id="r-in">$119.990</dd></div><div class="suma"><dt>Total estimado</dt><dd id="r-to">$459.980</dd></div></dl>
+      <a class="btn" href="#visita" id="usar">Agendar con este cálculo</a>
+    </div>
+  </section>
+
+  <section class="servicios" id="servicios" aria-labelledby="ser-t">
+    <img src="img/tecnico.webp" width="720" height="639" loading="lazy" alt="Manos con guantes conectando los manómetros a la unidad exterior">
+    <div class="ser-txt"><h2 id="ser-t">El precio final, por escrito y antes de empezar</h2><ul><li><h3>Instalación split</h3><p>Hasta 12.000 BTU, con 3 m de cañería</p><b>desde $119.990</b></li><li><h3>Mantención</h3><p>Limpieza de filtros, serpentín y desagüe</p><b>desde $34.990</b></li><li><h3>Reparación y carga de gas</h3><p>Diagnóstico y prueba de presión</p><b>desde $49.990</b></li><li><h3>Cámaras de frío</h3><p>Para restoranes y negocios</p><b>A cotizar</b></li></ul></div>
+  </section>
+
+  <section class="visita" id="visita" aria-labelledby="vis-t">
+    <div class="vis-txt"><h2 id="vis-t">Agenda tu visita técnica</h2>
+      <p>Medimos el lugar, revisamos el muro y la línea eléctrica y te dejamos el precio. Si instalamos, probamos el equipo contigo antes de irnos.</p>
+      <dl><div><dt>Lunes a viernes</dt><dd>9:00 a 19:00</dd></div><div><dt>Sábado</dt><dd>9:00 a 14:00</dd></div><div><dt>Domingo</dt><dd>Solo urgencias</dd></div></dl>
+    </div>
+    <form id="agenda" hidden>
+      <fieldset><legend>Qué necesitas</legend><div class="ops"><label><input type="radio" name="serv" value="instalación split" checked><span>Instalación</span></label><label><input type="radio" name="serv" value="mantención"><span>Mantención</span></label><label><input type="radio" name="serv" value="reparación y carga de gas"><span>Reparación</span></label><label><input type="radio" name="serv" value="cámara de frío"><span>Cámara de frío</span></label></div></fieldset>
+      <fieldset><legend>Qué día te acomoda</legend><div class="ops dias" id="dias"></div></fieldset>
+      <fieldset><legend>En qué horario</legend><div class="ops" id="horas"><label><input type="radio" name="hora" value="en la mañana" checked><span>Mañana</span></label><label><input type="radio" name="hora" value="en la tarde"><span>Tarde</span></label></div></fieldset>
+      <div class="par"><div><label for="comuna">Comuna</label><input id="comuna" type="text" autocomplete="address-level2" maxlength="60"></div><div><label for="nombre">Tu nombre</label><input id="nombre" type="text" autocomplete="name" maxlength="60"></div></div>
+      <p class="nota" id="nota"></p>
+      <button class="btn claro">Enviar por WhatsApp</button>
+    </form>
+    <noscript><p>Para agendar, escríbenos por <a href="https://wa.me/56971717285">WhatsApp</a>.</p></noscript>
+  </section>
+
+  <section class="preguntas" id="preguntas" aria-labelledby="pre-t">
+    <div><h2 id="pre-t">Antes de llamarnos</h2><details><summary>¿Cuánto demora una instalación?</summary><p>Un equipo de hasta 12.000 BTU queda funcionando en unas tres horas.</p></details><details><summary>¿Puedo comprar el equipo por mi cuenta?</summary><p>Sí. Instalamos equipos comprados en cualquier tienda, siempre que traigan su kit.</p></details><details><summary>¿Cada cuánto hay que hacer mantención?</summary><p>Una vez al año en casas y cada seis meses en locales con uso diario.</p></details><details><summary>¿Emiten boleta o factura?</summary><p>Sí, por cada trabajo, con el detalle de materiales y mano de obra.</p></details><details><summary>¿Tiene garantía la instalación?</summary><p>Sí, seis meses por escrito sobre la mano de obra y las conexiones.</p></details></div>
+    <img src="img/exterior.webp" width="960" height="1438" loading="lazy" alt="Unidad exterior instalada junto a un jardín">
+  </section>
+</main>
+<footer class="final">
+  <p>Ventisca Clima es una empresa inventada para mostrar esta web. Hecha por <a href="https://yupanadev.clagambinoa.cl/">YupanaDev</a>.</p>
+  <p><a href="https://wa.me/56971717285?text=Hola%2C%20vi%20la%20demo%20de%20climatizaci%C3%B3n%20y%20quiero%20una%20web%20as%C3%AD">Quiero una web así</a> <a href="credits.html">Créditos</a></p>
+</footer>
+<script src="clima.js" defer></script>
+</body>
+</html>
