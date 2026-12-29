@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ferretería El Perno: arma tu lista y cotiza por WhatsApp</title>
+<meta name="description" content="Materiales de construcción, gasfitería, electricidad y pinturas. Arma tu lista, calcula cuánto llevar y recibe el precio final por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ferretería El Perno: arma tu lista y cotiza por WhatsApp">
+<meta property="og:description" content="Busca, suma y manda tu lista. Te respondemos con el precio final el mismo día hábil.">
+<meta property="og:image" content="https://yupanadev.clagambinoa.cl/demos/ferreteria/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7941d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/albert.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salta" href="#catalogo">Saltar al catálogo</a>
+<header class="nav" id="nav">
+  <a class="marca" href="#inicio">El Perno</a>
+  <nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#calcular">Calcular</a><a href="#local">Local</a></nav>
+  <a class="btn" href="#lista">Mi lista<span id="nav-n"></span></a>
+</header>
+<main>
+  <div class="recorrido" id="recorrido">
+    <div class="perno" id="perno" aria-hidden="true">
+      <img class="cabeza" src="img/cabeza.webp" width="760" height="670" alt="">
+      <div class="hilo" id="hilo"></div>
+      <img class="punta" src="img/punta.webp" width="400" height="299" alt="">
+      <div class="tuerca" id="tuerca"></div>
+    </div>
+    <section class="portada" id="inicio" aria-labelledby="titulo">
+      <h1 id="titulo"><span class="oculto">Ferretería </span>El<br>Perno</h1>
+      <div class="pie">
+        <p>Ferretería de barrio. Arma tu lista de materiales y te respondemos con el precio final por WhatsApp.</p>
+        <form class="busca" id="busca" role="search" action="#catalogo"><label class="oculto" for="q0">Qué necesitas</label><input id="q0" type="search" placeholder="Cemento, PVC, cable" autocomplete="off"><button class="btn">Buscar</button></form>
+      </div>
+    </section>
+
+    <section class="catalogo" id="catalogo" aria-labelledby="cat-t">
+      <div class="col-cat">
+        <h2 id="cat-t" tabindex="-1">Catálogo</h2>
+        <p class="intro">Precios de referencia. El precio final y el stock te los confirmamos al cotizar.</p>
+        <div class="filtros" id="filtros" hidden>
+          <label for="q">Buscar en el catálogo</label><input id="q" type="search" autocomplete="off">
+          <div class="chips" role="group" aria-label="Filtrar por sección"><button type="button" data-f="todas" aria-pressed="true">Todo</button><button type="button" data-f="construccion" aria-pressed="false">Construcción</button><button type="button" data-f="gasfiteria" aria-pressed="false">Gasfitería</button><button type="button" data-f="electricidad" aria-pressed="false">Electricidad</button><button type="button" data-f="pinturas" aria-pressed="false">Pinturas</button><button type="button" data-f="herramientas" aria-pressed="false">Herramientas</button><button type="button" data-f="fijaciones" aria-pressed="false">Fijaciones</button></div>
+          <p id="res" aria-live="polite"></p>
+        </div>
+      <section class="grupo" data-cat="construccion" aria-labelledby="g-construccion"><h3 id="g-construccion">Construcción</h3><ul>
+        <li class="item" data-sku="C-101" data-price="5490"><span class="nom"><b>Cemento especial</b> <span class="det">saco 25 kg</span></span><span class="precio">$5.490</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Cemento especial">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Cemento especial">+</button></span><button type="button" class="agrega" aria-label="Agregar Cemento especial a la lista">Agregar</button></li>
+        <li class="item" data-sku="C-114" data-price="2290"><span class="nom"><b>Arena gruesa</b> <span class="det">saco 25 kg</span></span><span class="precio">$2.290</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Arena gruesa">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Arena gruesa">+</button></span><button type="button" class="agrega" aria-label="Agregar Arena gruesa a la lista">Agregar</button></li>
+        <li class="item" data-sku="C-130" data-price="4190"><span class="nom"><b>Fierro estriado</b> <span class="det">8 mm × 6 m</span></span><span class="precio">$4.190</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Fierro estriado">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Fierro estriado">+</button></span><button type="button" class="agrega" aria-label="Agregar Fierro estriado a la lista">Agregar</button></li>
+      </ul></section>
+      <section class="grupo" data-cat="gasfiteria" aria-labelledby="g-gasfiteria"><h3 id="g-gasfiteria">Gasfitería</h3><ul>
+        <li class="item" data-sku="G-210" data-price="15990"><span class="nom"><b>Tubo PVC sanitario</b> <span class="det">110 mm × 6 m</span></span><span class="precio">$15.990</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Tubo PVC sanitario">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Tubo PVC sanitario">+</button></span><button type="button" class="agrega" aria-label="Agregar Tubo PVC sanitario a la lista">Agregar</button></li>
+        <li class="item" data-sku="G-224" data-price="1290"><span class="nom"><b>Codo PVC</b> <span class="det">110 mm × 90°</span></span><span class="precio">$1.290</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Codo PVC">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Codo PVC">+</button></span><button type="button" class="agrega" aria-label="Agregar Codo PVC a la lista">Agregar</button></li>
+        <li class="item" data-sku="G-238" data-price="6990"><span class="nom"><b>Llave de paso</b> <span class="det">½ pulgada</span></span><span class="precio">$6.990</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Llave de paso">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Llave de paso">+</button></span><button type="button" class="agrega" aria-label="Agregar Llave de paso a la lista">Agregar</button></li>
+      </ul></section>
+      <section class="grupo" data-cat="electricidad" aria-labelledby="g-electricidad"><h3 id="g-electricidad">Electricidad</h3><ul>
+        <li class="item" data-sku="E-305" data-price="54990"><span class="nom"><b>Cable eléctrico</b> <span class="det">2,5 mm², 100 m</span></span><span class="precio">$54.990</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Cable eléctrico">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Cable eléctrico">+</button></span><button type="button" class="agrega" aria-label="Agregar Cable eléctrico a la lista">Agregar</button></li>
+        <li class="item" data-sku="E-317" data-price="2490"><span class="nom"><b>Enchufe doble</b> <span class="det">10 A, blanco</span></span><span class="precio">$2.490</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Enchufe doble">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Enchufe doble">+</button></span><button type="button" class="agrega" aria-label="Agregar Enchufe doble a la lista">Agregar</button></li>
+        <li class="item" data-sku="E-322" data-price="1590"><span class="nom"><b>Ampolleta LED</b> <span class="det">9 W, cálida</span></span><span class="precio">$1.590</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Ampolleta LED">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Ampolleta LED">+</button></span><button type="button" class="agrega" aria-label="Agregar Ampolleta LED a la lista">Agregar</button></li>
+      </ul></section>
+      <section class="grupo" data-cat="pinturas" aria-labelledby="g-pinturas"><h3 id="g-pinturas">Pinturas</h3><ul>
+        <li class="item" data-sku="P-402" data-price="39990"><span class="nom"><b>Látex blanco</b> <span class="det">tineta 4 gal</span></span><span class="precio">$39.990</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Látex blanco">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Látex blanco">+</button></span><button type="button" class="agrega" aria-label="Agregar Látex blanco a la lista">Agregar</button></li>
+        <li class="item" data-sku="P-415" data-price="15990"><span class="nom"><b>Esmalte al agua</b> <span class="det">galón</span></span><span class="precio">$15.990</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Esmalte al agua">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Esmalte al agua">+</button></span><button type="button" class="agrega" aria-label="Agregar Esmalte al agua a la lista">Agregar</button></li>
+        <li class="item" data-sku="P-421" data-price="3990"><span class="nom"><b>Rodillo antigota</b> <span class="det">23 cm</span></span><span class="precio">$3.990</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Rodillo antigota">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Rodillo antigota">+</button></span><button type="button" class="agrega" aria-label="Agregar Rodillo antigota a la lista">Agregar</button></li>
+      </ul></section>
+      <section class="grupo" data-cat="herramientas" aria-labelledby="g-herramientas"><h3 id="g-herramientas">Herramientas</h3><ul>
+        <li class="item" data-sku="H-503" data-price="34990"><span class="nom"><b>Taladro percutor</b> <span class="det">650 W</span></span><span class="precio">$34.990</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Taladro percutor">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Taladro percutor">+</button></span><button type="button" class="agrega" aria-label="Agregar Taladro percutor a la lista">Agregar</button></li>
+        <li class="item" data-sku="H-518" data-price="3490"><span class="nom"><b>Huincha de medir</b> <span class="det">5 m</span></span><span class="precio">$3.490</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Huincha de medir">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Huincha de medir">+</button></span><button type="button" class="agrega" aria-label="Agregar Huincha de medir a la lista">Agregar</button></li>
+      </ul></section>
+      <section class="grupo" data-cat="fijaciones" aria-labelledby="g-fijaciones"><h3 id="g-fijaciones">Fijaciones</h3><ul>
+        <li class="item" data-sku="F-604" data-price="2190"><span class="nom"><b>Tornillo volcanita</b> <span class="det">caja 100</span></span><span class="precio">$2.190</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Tornillo volcanita">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Tornillo volcanita">+</button></span><button type="button" class="agrega" aria-label="Agregar Tornillo volcanita a la lista">Agregar</button></li>
+        <li class="item" data-sku="F-611" data-price="1490"><span class="nom"><b>Tarugo plástico</b> <span class="det">bolsa 50</span></span><span class="precio">$1.490</span><span class="cant" hidden><button type="button" data-d="-1" aria-label="Quitar uno de Tarugo plástico">−</button><output aria-label="Cantidad">0</output><button type="button" data-d="1" aria-label="Agregar uno más de Tarugo plástico">+</button></span><button type="button" class="agrega" aria-label="Agregar Tarugo plástico a la lista">Agregar</button></li>
+      </ul></section>
+      </div>
+      <aside class="col-lista" id="lista" aria-labelledby="lista-t" tabindex="-1">
+        <form class="boleta" id="boleta">
+          <h2 id="lista-t">Tu lista</h2>
+          <p class="vacia" id="vacia">Está vacía. Toca Agregar en lo que necesites y aquí se va sumando.</p>
+          <ul id="lineas"></ul>
+          <div class="total" id="total-f" hidden><span>Total de referencia</span><b id="total">$0</b></div>
+          <p class="flete" id="flete" hidden></p>
+          <div class="datos"><label for="nombre">Tu nombre</label><input id="nombre" type="text" autocomplete="name" maxlength="60">
+          <label for="nota">Algo que no encontraste</label><input id="nota" type="text" autocomplete="off" maxlength="200"></div>
+          <p class="aviso" id="aviso" role="status"></p>
+          <button class="btn oscuro">Cotizar por WhatsApp</button>
+          <button type="button" class="vaciar" id="vaciar" hidden>Vaciar lista</button>
+        </form>
+        <noscript><p class="boleta">Para cotizar, escríbenos tu lista por <a href="https://wa.me/56971717285">WhatsApp</a>.</p></noscript>
+      </aside>
+    </section>
+  </div>
+
+  <section class="calcular" id="calcular" aria-labelledby="calc-t">
+    <div class="calc-txt">
+      <h2 id="calc-t">¿Cuánto llevo?</h2>
+      <fieldset><legend class="oculto">Qué vas a hacer</legend>
+        <label><input type="radio" name="obra" value="pintar" checked><span>Pintar un muro</span></label>
+        <label><input type="radio" name="obra" value="volcanita"><span>Atornillar volcanita</span></label>
+      </fieldset>
+      <label class="metros" for="m2"><output id="m2-n" for="m2">60</output> m²</label>
+      <input id="m2" type="range" min="4" max="200" step="4" value="60">
+      <p class="respuesta" aria-live="polite"><b id="r-n">2 tinetas</b><span id="r-d">de látex blanco de 4 galones, para dos manos.</span></p>
+      <button type="button" class="btn" id="r-add">Agregar a mi lista</button>
+      <p class="letra" id="r-l">Cálculo con 35 m² por galón y por mano. Un muro muy poroso puede pedir más.</p>
+    </div>
+    <div class="muro" id="muro" aria-hidden="true"></div>
+  </section>
+
+  <section class="local" id="local" aria-labelledby="local-t">
+    <img src="img/local.webp" width="1280" height="1280" loading="lazy" alt="Interior de una ferretería de barrio, con estantes llenos hasta el techo">
+    <div class="local-txt">
+      <h2 id="local-t">Los Talleres, barrio estación</h2>
+      <dl>
+        <div><dt>Lunes a viernes</dt><dd>08:30 a 19:00</dd></div>
+        <div><dt>Sábado</dt><dd>09:00 a 14:00</dd></div>
+        <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+        <div><dt>Despacho en la comuna</dt><dd>Gratis sobre $50.000</dd></div>
+        <div><dt>Retiro en mesón</dt><dd>El mismo día</dd></div>
+        <div><dt>Pago</dt><dd>Efectivo, tarjeta o transferencia</dd></div>
+      </dl>
+      <p>También cortamos llaves, mezclamos pintura y cortamos tubos a tu medida.</p>
+    </div>
+  </section>
+</main>
+<footer class="final">
+  <p>El Perno es una ferretería inventada para mostrar esta web. Hecha por <a href="https://yupanadev.clagambinoa.cl/">YupanaDev</a>.</p>
+  <p><a href="https://wa.me/56971717285?text=Hola%2C%20vi%20la%20demo%20de%20la%20ferreter%C3%ADa%20y%20quiero%20una%20web%20as%C3%AD">Quiero una web así</a> <a href="credits.html">Créditos</a></p>
+</footer>
+<a class="barra" id="barra" href="#lista" hidden><span id="barra-n"></span><b id="barra-t"></b></a>
+<script src="perno.js" defer></script>
+</body>
+</html>
